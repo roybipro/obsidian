@@ -4,9 +4,9 @@ phase: 2
 phase_name: Phase 2 - Classical ML
 kind: course
 order: 13
-status: not started
+status: in-progress
 confidence:
-started:
+started: 2026-11-22
 completed:
 resource: https://www.coursera.org/specializations/machine-learning-introduction
 github:
@@ -34,6 +34,22 @@ _What should I be able to do after this topic? Write it in one sentence._
 
 ## 📝 My notes
 ### In my own words
+
+> [!NOTE] #  Supervised Learning
+> ## Regression
+> **is a supervised learning task used to predict continuous numerical values**
+> 
+> ## Classification
+> **classification is a supervised learning task used to predict discrete categories or class labels** (such as spam vs. not spam, or disease diagnosis) from input data.
+
+
+
+
+
+
+
+(like prices, temperatures, or demand) based on input features==. 
+> Contents
 
 
 ### Intuition / mental model

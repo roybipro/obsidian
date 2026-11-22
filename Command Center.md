@@ -141,7 +141,6 @@ async function syncBack() {
 }
 await syncBack();
 // ---- clickable to-dos: the checkbox or the row toggles the task in its note ----
-const OB = window.require ? window.require("obsidian") : null;
 async function setTask(p, line, done) {
   const f = app.vault.getAbstractFileByPath(p.path);
   if (!f) return;
@@ -159,9 +158,15 @@ async function renderTodos(p, tasks) {
     cb.checked = !!t.completed;
     const label = row.createEl("span", { attr: { style: t.completed ? "flex:1;text-decoration:line-through;opacity:.6" : "flex:1" } });
     const clean = t.text.replace(/\s*\[from:: (week|month)\]/, "");
-    const comp = dv.component || (OB ? new OB.Component() : null);
-    if (OB && OB.MarkdownRenderer && comp) await OB.MarkdownRenderer.render(app, clean, label, p.path, comp);
-    else label.textContent = clean;
+    let last = 0;
+    for (const m of clean.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)) {
+      if (m.index > last) label.appendChild(document.createTextNode(clean.slice(last, m.index)));
+      const a = label.createEl("a", { text: m[2] || m[1], cls: "internal-link", href: "#" });
+      const target = m[1];
+      a.onclick = e => { e.preventDefault(); e.stopPropagation(); app.workspace.openLinkText(target, p.path, false); };
+      last = m.index + m[0].length;
+    }
+    if (last < clean.length) label.appendChild(document.createTextNode(clean.slice(last)));
     const save = async () => {
       await setTask(p, t.line, cb.checked);
       if (/\[from:: (week|month)\]/.test(t.text)) await syncBack();
@@ -283,15 +288,46 @@ for (const p of PLANS) {
     else if (e.key === "Enter") { e.preventDefault(); go(); }
   });
 }
-// carry-over
+// carry-over: only yesterday's unfinished to-dos, each with an option to add it to today
 const today = dv.date("today");
+const yest = today.minus({ days: 1 });
 const old = dv.pages(`"${ROOT}/Journal/Daily"`)
-  .where(p => p.date && p.date < today && p.date >= today.minus({ days: 14 }))
+  .where(p => p.date && p.date >= yest && p.date < today)
   .file.tasks.where(t => !t.completed && t.text.trim());
 if (old.length) {
-  dv.header(4, `↩️ Unfinished from the last 14 days (${old.length})`);
-  dv.paragraph("<small>Tick them here when done, or re-add the important ones to today.</small>");
-  dv.taskList(old, true);
+  const todayPage = dv.page(PLANS[0].path.replace(/\.md$/, ""));
+  const inToday = new Set(todayPage ? todayPage.file.tasks.map(t => strip(t.text)).array() : []);
+  dv.header(4, `↩️ Unfinished from yesterday (${old.length})`);
+  dv.paragraph("<small>Tick a task to finish it in yesterday's note, or ➕ add it to today's list.</small>");
+  const box = dv.el("div", "", { attr: { style: "display:flex;flex-direction:column;gap:2px;margin:0 0 6px" } });
+  for (const t of old.array()) {
+    const base = strip(t.text);
+    const row = box.createEl("div", { attr: { style: "display:flex;align-items:flex-start;gap:8px;padding:2px 4px" } });
+    const already = inToday.has(base);
+    const add = row.createEl("button", { text: already ? "✓ in today" : "➕ Today", attr: { style: "padding:1px 8px;font-size:12px;white-space:nowrap" } });
+    add.disabled = already;
+    add.onclick = async () => {
+      add.disabled = true;
+      try {
+        await addTask(PLANS[0], base);
+        await linkTopics(PLANS[0], base);
+        add.textContent = "✓ in today";
+        new Notice("Added to today ✓");
+      } catch (e) { new Notice("Could not add: " + e.message); add.disabled = false; }
+    };
+    const cb = row.createEl("input", { type: "checkbox", attr: { style: "margin-top:5px;cursor:pointer" } });
+    cb.onchange = async () => { await setTask({ path: t.path }, t.line, cb.checked); };
+    const label = row.createEl("span", { attr: { style: "flex:1" } });
+    let last = 0;
+    for (const m of base.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)) {
+      if (m.index > last) label.appendChild(document.createTextNode(base.slice(last, m.index)));
+      const a = label.createEl("a", { text: m[2] || m[1], cls: "internal-link", href: "#" });
+      const target = m[1];
+      a.onclick = e => { e.preventDefault(); e.stopPropagation(); app.workspace.openLinkText(target, t.path, false); };
+      last = m.index + m[0].length;
+    }
+    if (last < base.length) label.appendChild(document.createTextNode(base.slice(last)));
+  }
 }
 ```
 
