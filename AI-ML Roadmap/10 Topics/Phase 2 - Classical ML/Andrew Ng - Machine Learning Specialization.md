@@ -43,6 +43,9 @@ _What should I be able to do after this topic? Write it in one sentence._
 > **classification is a supervised learning task used to predict discrete categories or class labels** (such as spam vs. not spam, or disease diagnosis) from input data.
 
 
+> [!NOTE] # unsupervised learning.
+> 
+
 
 
 

@@ -4,7 +4,7 @@ tags: [moc, home]
 updated: 2026-11-11
 cssclasses: [wide-page, nt-page, nt-cover]
 ---
-make a. graph a# 🎛️ Command Center
+`make a. graph a# 🎛️ Command Center
 
 **Mission:** a funded PhD abroad (Fall 2028 intake). Everything you track, plan and study starts here.
 Pin this tab, or set it as your homepage (Settings → Core plugins → Homepage).
@@ -331,12 +331,42 @@ if (old.length) {
 }
 ```
 
-## ⏰ Due in the next 7 days (and overdue)
-```dataview
-TASK
-WHERE !completed AND due AND due <= date(today) + dur(7 days)
-SORT due ASC
-LIMIT 40
+## ⏰ Tasks & due dates
+```dataviewjs
+const INBOX = "obsidian/Life Tracker/Tasks/Task Inbox.md";
+const today = dv.date("today");
+const tk = today.toISODate();
+const wk = today.plus({ days: 7 }).toISODate();
+const row = dv.el("div", "", { attr: { style: "display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px" } });
+const txt = row.createEl("input", { type: "text", attr: { placeholder: "Add a task…", style: "flex:1;min-width:180px;padding:4px 8px" } });
+const dt = row.createEl("input", { type: "date", attr: { value: tk, style: "padding:4px 8px" } });
+const btn = row.createEl("button", { text: "+", attr: { style: "padding:2px 14px;font-weight:700;font-size:16px" } });
+const add = async () => {
+  const text = txt.value.trim(); if (!text) return;
+  const line = "- [ ] " + text + (dt.value ? " [due:: " + dt.value + "]" : "");
+  const f = app.vault.getAbstractFileByPath(INBOX);
+  if (!f) { new Notice("Task Inbox not found"); return; }
+  await app.vault.process(f, s => {
+    const H = "## ➕ Quick add";
+    if (!s.includes(H)) s = s.replace(/\s*$/, "\n\n" + H + "\n");
+    return s.replace(H, H + "\n" + line);
+  });
+  txt.value = ""; new Notice("Added to Task Inbox ✓");
+};
+btn.onclick = add;
+txt.addEventListener("keydown", e => { if (e.key === "Enter") add(); });
+const k = t => { const d = dv.date(t.due); return d ? d.toFormat("yyyy-MM-dd") : ""; };
+const all = dv.pages().file.tasks.where(t => !t.completed && t.due).array().filter(t => k(t) !== "");
+const by = (a, b) => (k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0);
+const overdue = all.filter(t => k(t) < tk).sort(by);
+const todays = all.filter(t => k(t) === tk);
+const next = all.filter(t => k(t) > tk && k(t) <= wk).sort(by);
+dv.header(4, `🔴 Overdue (${overdue.length})`);
+overdue.length ? dv.taskList(overdue, true) : dv.paragraph("<small>Nothing overdue 🎉</small>");
+dv.header(4, `📌 Today (${todays.length})`);
+todays.length ? dv.taskList(todays, true) : dv.paragraph("<small>Nothing due today.</small>");
+dv.header(4, `📆 Next 7 days (${next.length})`);
+next.length ? dv.taskList(next, true) : dv.paragraph("<small>Nothing due in the next 7 days.</small>");
 ```
 
 ## 🔥 Consistency

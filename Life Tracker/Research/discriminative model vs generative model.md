@@ -26,7 +26,7 @@ Stages: idea → literature-review → experimenting → writing → submitted �
 ## 📝 Notes
 
 ## ✅ Tasks
-- [ ] Define the research question [due:: 2026-11-18]
+- [ ] Define the research question [due:: 2026-11-25]
 
 ## Linked tasks
 ```dataview
