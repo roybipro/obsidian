@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Practical GPU Training
 
+
 **Phase:** [[Phase 3 - Deep Learning]] · **Previous:** [[Debugging Neural Network Training]] · **Next:** [[Generative Models Overview (Optional)]]
 
 > [!tip] Why this matters

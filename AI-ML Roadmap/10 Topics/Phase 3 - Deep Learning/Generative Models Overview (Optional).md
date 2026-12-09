@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Generative Models Overview (Optional)
 
+
 **Phase:** [[Phase 3 - Deep Learning]] · **Previous:** [[Practical GPU Training]] · **Next:** [[Project - Small Language Model from Scratch]]
 
 ## 🎯 Goal

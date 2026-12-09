@@ -1,14 +1,18 @@
 ---
 type: topic
-phase_name: "DSA P1 · Arrays & Hashing"
+phase_name: DSA P1 · Arrays & Hashing
 order: 101
 phase: 1
 topic: arrays-hashing
 kind: topic
-tags: [dsa, dsa/topic, phase/1]
+tags:
+  - dsa
+  - dsa/topic
+  - phase/1
 updated: 2026-11-11
 ---
 # Phase 1 - Arrays & Hashing
+
 
 **Goal:** Turn O(n²) scans into O(n) with hash tables.
 

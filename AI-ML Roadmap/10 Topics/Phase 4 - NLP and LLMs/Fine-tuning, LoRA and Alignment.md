@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Fine-tuning, LoRA and Alignment
 
+
 **Phase:** [[Phase 4 - NLP and LLMs]] · **Previous:** [[Prompting and In-Context Learning]] · **Next:** [[RAG - Retrieval-Augmented Generation]]
 **My Life Tracker notes:** [[Fine-tuning LLMs with LoRA - PEFT]]
 

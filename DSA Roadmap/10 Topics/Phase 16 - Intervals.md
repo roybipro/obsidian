@@ -10,6 +10,7 @@ updated: 2026-11-11
 ---
 # Phase 16 - Intervals
 
+
 **Goal:** Sort by start, then merge or compare neighbors.
 
 Back to [[DSA Roadmap Home]] · [[How to Use the DSA Roadmap]]

@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Hugging Face LLM Course
 
+
 **Phase:** [[Phase 4 - NLP and LLMs]] · **Previous:** [[Stanford CS224N - NLP with Deep Learning]] · **Next:** [[Stanford CS336 - Language Modeling from Scratch (Deep Dive)]]
 
 ## 🎯 Goal

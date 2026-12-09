@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # SVM, kNN, k-means and PCA
 
+
 **Phase:** [[Phase 2 - Classical ML]] · **Previous:** [[Trees, Random Forests and Gradient Boosting]] · **Next:** [[Naive Bayes and Probabilistic Classifiers]]
 
 ## 🎯 Goal

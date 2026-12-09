@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Trees, Random Forests and Gradient Boosting
 
+
 **Phase:** [[Phase 2 - Classical ML]] · **Previous:** [[Linear and Logistic Regression]] · **Next:** [[SVM, kNN, k-means and PCA]]
 
 > [!tip] Why this matters

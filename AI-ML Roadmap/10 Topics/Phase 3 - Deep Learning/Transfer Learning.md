@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Transfer Learning
 
+
 **Phase:** [[Phase 3 - Deep Learning]] · **Previous:** [[Attention and Transformers]] · **Next:** [[Debugging Neural Network Training]]
 
 ## 🎯 Goal

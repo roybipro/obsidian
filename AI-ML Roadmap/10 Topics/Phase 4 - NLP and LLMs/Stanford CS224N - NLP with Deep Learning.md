@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Stanford CS224N - NLP with Deep Learning
 
+
 **Phase:** [[Phase 4 - NLP and LLMs]] · **Previous:** [[Project - Small Language Model from Scratch]] · **Next:** [[Hugging Face LLM Course]]
 
 ## 🎯 Goal

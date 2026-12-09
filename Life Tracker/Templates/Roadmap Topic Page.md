@@ -15,6 +15,7 @@ updated: {{date:YYYY-MM-DD}}
 ---
 # {{title}}
 
+
 ## 🎯 Goal
 
 ## ✅ Key concepts

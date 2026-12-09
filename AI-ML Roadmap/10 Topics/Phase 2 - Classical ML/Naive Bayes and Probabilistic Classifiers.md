@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Naive Bayes and Probabilistic Classifiers
 
+
 **Phase:** [[Phase 2 - Classical ML]] · **Previous:** [[SVM, kNN, k-means and PCA]] · **Next:** [[Model Evaluation]]
 
 > [!tip] Why this matters

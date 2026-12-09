@@ -234,7 +234,7 @@ if (old.length) {
 const INBOX = "obsidian/Life Tracker/Tasks/Task Inbox.md";
 const today = dv.date("today");
 const tk = today.toISODate();
-const wk = today.plus({ days: 7 }).toISODate();
+const we = today.endOf("week").toISODate();
 const row = dv.el("div", "", { attr: { style: "display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px" } });
 const txt = row.createEl("input", { type: "text", attr: { placeholder: "Add a task…", style: "flex:1;min-width:180px;padding:4px 8px" } });
 const dt = row.createEl("input", { type: "date", attr: { value: tk, style: "padding:4px 8px" } });
@@ -258,13 +258,16 @@ const all = dv.pages().file.tasks.where(t => !t.completed && t.due).array().filt
 const by = (a, b) => (k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0);
 const overdue = all.filter(t => k(t) < tk).sort(by);
 const todays = all.filter(t => k(t) === tk);
-const next = all.filter(t => k(t) > tk && k(t) <= wk).sort(by);
+const thisWeek = all.filter(t => k(t) > tk && k(t) <= we).sort(by);
+const later = all.filter(t => k(t) > we).sort(by);
 dv.header(4, `🔴 Overdue (${overdue.length})`);
 overdue.length ? dv.taskList(overdue, true) : dv.paragraph("<small>Nothing overdue 🎉</small>");
 dv.header(4, `📌 Today (${todays.length})`);
 todays.length ? dv.taskList(todays, true) : dv.paragraph("<small>Nothing due today.</small>");
-dv.header(4, `📆 Next 7 days (${next.length})`);
-next.length ? dv.taskList(next, true) : dv.paragraph("<small>Nothing due in the next 7 days.</small>");
+dv.header(4, `🗓️ This week (${thisWeek.length})`);
+thisWeek.length ? dv.taskList(thisWeek, true) : dv.paragraph("<small>Nothing else due this week.</small>");
+dv.header(4, `📆 Later (${later.length})`);
+later.length ? dv.taskList(later, true) : dv.paragraph("<small>Nothing scheduled later.</small>");
 ```
 
 ## 🔥 Consistency

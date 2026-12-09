@@ -19,6 +19,7 @@ updated: 2026-11-11
 ---
 # Essence of Linear Algebra (3Blue1Brown)
 
+
 **Phase:** [[Phase 0 - Math]] · **Next:** [[MIT 18.06 Linear Algebra (Strang)]]
 **My Life Tracker notes:** [[Linear algebra and probability for ML]]
 

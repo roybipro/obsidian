@@ -10,6 +10,7 @@ updated: 2026-11-11
 ---
 # Phase 7 - Trees
 
+
 **Goal:** Recursion on subtrees; pass information up or down.
 
 Back to [[DSA Roadmap Home]] · [[How to Use the DSA Roadmap]]

@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Mathematics for Machine Learning (book)
 
+
 **Phase:** [[Phase 0 - Math]] · **Previous:** [[Information Theory Basics]] · **Next:** [[Checkpoint - Derive the Logistic Regression Gradient]]
 
 > [!tip] Why this matters

@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # CNNs
 
+
 **Phase:** [[Phase 3 - Deep Learning]] · **Previous:** [[Regularization and Generalization in Deep Nets]] · **Next:** [[RNNs and LSTMs]]
 
 ## 🎯 Goal

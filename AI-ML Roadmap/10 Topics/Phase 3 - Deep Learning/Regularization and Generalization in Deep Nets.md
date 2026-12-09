@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Regularization and Generalization in Deep Nets
 
+
 **Phase:** [[Phase 3 - Deep Learning]] · **Previous:** [[Training Deep Nets]] · **Next:** [[CNNs]]
 
 ## 🎯 Goal

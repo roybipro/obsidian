@@ -1,10 +1,11 @@
 ---
 type: learning
 area: DSA
-status: to-learn
+status: in-progress
 hours: 0
-resource: "NeetCode 150"
-tags: [learning]
+resource: NeetCode 150
+tags:
+  - learning
 ---
 # LeetCode - arrays hashing two pointers
 

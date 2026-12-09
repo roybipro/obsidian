@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Reading Papers - Three-Pass Method
 
+
 **Phase:** [[Phase 6 - Research and Career]] · **Previous:** [[Project - Deploy Your Phase 4 System]] · **Next:** [[Literature Review and Research Gaps]]
 
 ## 🎯 Goal

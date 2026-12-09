@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Stanford CS224W - Graph Neural Networks (Optional)
 
+
 **Phase:** [[Phase 6 - Research and Career]] · **Previous:** [[Project - Reproduce One Paper]] · **Next:** [[AI for Healthcare (Optional)]]
 
 ## 🎯 Goal

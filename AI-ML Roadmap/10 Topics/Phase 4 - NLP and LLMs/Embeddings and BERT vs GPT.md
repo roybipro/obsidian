@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Embeddings and BERT vs GPT
 
+
 **Phase:** [[Phase 4 - NLP and LLMs]] · **Previous:** [[Tokenization]] · **Next:** [[Pretraining and Scaling Laws]]
 
 ## 🎯 Goal

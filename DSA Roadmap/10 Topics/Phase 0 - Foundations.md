@@ -10,6 +10,7 @@ updated: 2026-11-11
 ---
 # Phase 0 - Foundations
 
+
 **Goal:** Big-O, C++ STL, references and pointers, recursion.
 
 Back to [[DSA Roadmap Home]] · [[How to Use the DSA Roadmap]]

@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Matplotlib and Seaborn for EDA
 
+
 **Phase:** [[Phase 1 - Data Toolkit]] · **Previous:** [[pandas - Cleaning, Joins and Groupby]] · **Next:** [[Project - Messy Dataset EDA]]
 
 ## 🎯 Goal

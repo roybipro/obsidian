@@ -10,6 +10,7 @@ updated: 2026-11-11
 ---
 # Phase 4 - Stack
 
+
 **Goal:** Use last-in-first-out order to match, undo, and track next-greater values.
 
 Back to [[DSA Roadmap Home]] · [[How to Use the DSA Roadmap]]

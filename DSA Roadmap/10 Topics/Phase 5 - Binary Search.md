@@ -10,6 +10,7 @@ updated: 2026-11-11
 ---
 # Phase 5 - Binary Search
 
+
 **Goal:** Halve the search space, including over the answer itself.
 
 Back to [[DSA Roadmap Home]] · [[How to Use the DSA Roadmap]]

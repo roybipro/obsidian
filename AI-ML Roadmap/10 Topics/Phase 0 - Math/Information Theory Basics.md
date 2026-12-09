@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Information Theory Basics
 
+
 **Phase:** [[Phase 0 - Math]] · **Previous:** [[Calculus and Optimization]] · **Next:** [[Mathematics for Machine Learning (book)]]
 
 > [!tip] Why this matters

@@ -10,6 +10,7 @@ updated: 2026-11-11
 ---
 # Phase 8 - Tries
 
+
 **Goal:** Prefix trees for fast prefix search over many strings.
 
 Back to [[DSA Roadmap Home]] · [[How to Use the DSA Roadmap]]

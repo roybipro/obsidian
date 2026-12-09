@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Milestone - Write and Submit a Paper
 
+
 **Phase:** [[Phase 6 - Research and Career]] · **Previous:** [[AI for Healthcare (Optional)]] · **Next:** [[Milestone - Job Prep]]
 **My Life Tracker notes:** [[Goal - New first-author paper]] · [[Research Pipeline]]
 

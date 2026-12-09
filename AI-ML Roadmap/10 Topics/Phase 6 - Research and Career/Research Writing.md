@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Research Writing
 
+
 **Phase:** [[Phase 6 - Research and Career]] · **Previous:** [[Experimental Design]] · **Next:** [[Project - Reproduce One Paper]]
 
 ## 🎯 Goal

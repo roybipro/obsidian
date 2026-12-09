@@ -4,14 +4,17 @@ topic: arrays-hashing
 phase: 1
 order: 1
 difficulty: easy
-status: todo
+status: in-progress
 attempts: 0
 solved:
 next_review:
 confidence:
 time_min:
 pattern:
-tags: [dsa, dsa/problem, phase/1]
+tags:
+  - dsa
+  - dsa/problem
+  - phase/1
 updated: 2026-11-11
 ---
 

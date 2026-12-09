@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Project - Bangla RAG and Hallucination Detection
 
+
 **Phase:** [[Phase 4 - NLP and LLMs]] · **Previous:** [[Responsible AI]] · **Next:** [[Serving Models with FastAPI and Docker]]
 **My Life Tracker notes:** [[Bangla medical question answering with RAG]] · [[Hallucination detection for Bangla LLM outputs]]
 

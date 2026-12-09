@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # RAG - Retrieval-Augmented Generation
 
+
 **Phase:** [[Phase 4 - NLP and LLMs]] · **Previous:** [[Fine-tuning, LoRA and Alignment]] · **Next:** [[LLM Agents and Tool Use]]
 **My Life Tracker notes:** [[Build a RAG pipeline end to end]]
 

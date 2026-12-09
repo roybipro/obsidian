@@ -10,6 +10,7 @@ updated: 2026-11-11
 ---
 # Phase 6 - Linked List
 
+
 **Goal:** Rewire pointers safely; use dummy heads and fast/slow pointers.
 
 Back to [[DSA Roadmap Home]] · [[How to Use the DSA Roadmap]]

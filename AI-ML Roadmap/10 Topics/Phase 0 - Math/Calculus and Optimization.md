@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Calculus and Optimization
 
+
 **Phase:** [[Phase 0 - Math]] · **Previous:** [[Probability and Statistics]] · **Next:** [[Information Theory Basics]]
 
 > [!tip] Why this matters

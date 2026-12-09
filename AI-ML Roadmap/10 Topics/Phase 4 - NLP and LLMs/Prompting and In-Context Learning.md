@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Prompting and In-Context Learning
 
+
 **Phase:** [[Phase 4 - NLP and LLMs]] · **Previous:** [[Pretraining and Scaling Laws]] · **Next:** [[Fine-tuning, LoRA and Alignment]]
 
 ## 🎯 Goal

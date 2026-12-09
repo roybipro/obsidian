@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Jupyter, Colab, Environments and Git for ML
 
+
 **Phase:** [[Phase 1 - Data Toolkit]] · **Previous:** [[Checkpoint - Derive the Logistic Regression Gradient]] · **Next:** [[NumPy - Broadcasting and Vectorization]]
 
 > [!tip] Why this matters

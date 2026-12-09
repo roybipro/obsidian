@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # MLPs and Backpropagation
 
+
 **Phase:** [[Phase 3 - Deep Learning]] · **Previous:** [[fast.ai Practical Deep Learning (Optional)]] · **Next:** [[Training Deep Nets]]
 
 ## 🎯 Goal

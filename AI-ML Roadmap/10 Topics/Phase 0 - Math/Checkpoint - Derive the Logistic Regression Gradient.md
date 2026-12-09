@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Checkpoint - Derive the Logistic Regression Gradient
 
+
 **Phase:** [[Phase 0 - Math]] · **Previous:** [[Mathematics for Machine Learning (book)]] · **Next:** [[Jupyter, Colab, Environments and Git for ML]]
 
 > [!tip] Why this matters

@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Karpathy - Neural Networks Zero to Hero
 
+
 **Phase:** [[Phase 3 - Deep Learning]] · **Previous:** [[PyTorch Basics]] · **Next:** [[Dive into Deep Learning (d2l)]]
 
 > [!tip] Why this matters

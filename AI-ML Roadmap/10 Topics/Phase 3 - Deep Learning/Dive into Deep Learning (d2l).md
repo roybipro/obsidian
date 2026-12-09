@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Dive into Deep Learning (d2l)
 
+
 **Phase:** [[Phase 3 - Deep Learning]] · **Previous:** [[Karpathy - Neural Networks Zero to Hero]] · **Next:** [[fast.ai Practical Deep Learning (Optional)]]
 
 ## 🎯 Goal

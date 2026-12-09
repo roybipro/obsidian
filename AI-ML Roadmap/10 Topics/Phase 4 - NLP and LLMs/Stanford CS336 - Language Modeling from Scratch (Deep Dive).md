@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Stanford CS336 - Language Modeling from Scratch (Deep Dive)
 
+
 **Phase:** [[Phase 4 - NLP and LLMs]] · **Previous:** [[Hugging Face LLM Course]] · **Next:** [[Classic NLP]]
 
 > [!tip] Why this matters

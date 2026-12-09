@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Project - Small Language Model from Scratch
 
+
 **Phase:** [[Phase 3 - Deep Learning]] · **Previous:** [[Generative Models Overview (Optional)]] · **Next:** [[Stanford CS224N - NLP with Deep Learning]]
 
 ## 🎯 Goal

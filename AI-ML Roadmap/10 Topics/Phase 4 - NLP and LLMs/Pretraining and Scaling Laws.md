@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Pretraining and Scaling Laws
 
+
 **Phase:** [[Phase 4 - NLP and LLMs]] · **Previous:** [[Embeddings and BERT vs GPT]] · **Next:** [[Prompting and In-Context Learning]]
 
 ## 🎯 Goal

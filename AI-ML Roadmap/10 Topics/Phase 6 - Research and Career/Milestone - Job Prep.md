@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Milestone - Job Prep
 
+
 **Phase:** [[Phase 6 - Research and Career]] · **Previous:** [[Milestone - Write and Submit a Paper]] · **Next:** [[Milestone - MS or PhD Applications]]
 **My Life Tracker notes:** [[Goal - Internship or RA]] · [[LeetCode - arrays hashing two pointers]]
 

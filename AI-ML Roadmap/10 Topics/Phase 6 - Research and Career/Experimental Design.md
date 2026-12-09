@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Experimental Design
 
+
 **Phase:** [[Phase 6 - Research and Career]] · **Previous:** [[Literature Review and Research Gaps]] · **Next:** [[Research Writing]]
 
 > [!tip] Why this matters

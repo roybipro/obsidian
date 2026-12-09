@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Bangla NLP
 
+
 **Phase:** [[Phase 4 - NLP and LLMs]] · **Previous:** [[Multilingual and Low-Resource NLP]] · **Next:** [[Hallucination and LLM Reliability]]
 
 ## 🎯 Goal

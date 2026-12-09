@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Debugging Neural Network Training
 
+
 **Phase:** [[Phase 3 - Deep Learning]] · **Previous:** [[Transfer Learning]] · **Next:** [[Practical GPU Training]]
 
 ## 🎯 Goal

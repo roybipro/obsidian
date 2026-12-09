@@ -10,6 +10,7 @@ updated: 2026-11-11
 ---
 # Phase 17 - Math and Geometry
 
+
 **Goal:** Matrix tricks, number properties, and string arithmetic.
 
 Back to [[DSA Roadmap Home]] · [[How to Use the DSA Roadmap]]

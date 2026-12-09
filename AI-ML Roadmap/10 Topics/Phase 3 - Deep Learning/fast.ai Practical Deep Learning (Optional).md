@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # fast.ai Practical Deep Learning (Optional)
 
+
 **Phase:** [[Phase 3 - Deep Learning]] · **Previous:** [[Dive into Deep Learning (d2l)]] · **Next:** [[MLPs and Backpropagation]]
 
 ## 🎯 Goal

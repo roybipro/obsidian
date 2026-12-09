@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Probability and Statistics
 
+
 **Phase:** [[Phase 0 - Math]] · **Previous:** [[MIT 18.06 Linear Algebra (Strang)]] · **Next:** [[Calculus and Optimization]]
 **My Life Tracker notes:** [[Linear algebra and probability for ML]]
 

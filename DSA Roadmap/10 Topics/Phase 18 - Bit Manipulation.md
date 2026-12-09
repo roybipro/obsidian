@@ -10,6 +10,7 @@ updated: 2026-11-11
 ---
 # Phase 18 - Bit Manipulation
 
+
 **Goal:** Use XOR, AND, and shifts to save space and time.
 
 Back to [[DSA Roadmap Home]] · [[How to Use the DSA Roadmap]]

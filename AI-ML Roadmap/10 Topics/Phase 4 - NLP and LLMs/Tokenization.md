@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Tokenization
 
+
 **Phase:** [[Phase 4 - NLP and LLMs]] · **Previous:** [[Classic NLP]] · **Next:** [[Embeddings and BERT vs GPT]]
 
 ## 🎯 Goal

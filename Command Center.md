@@ -4,7 +4,7 @@ tags: [moc, home]
 updated: 2026-11-11
 cssclasses: [wide-page, nt-page, nt-cover]
 ---
-`make a. graph a# 🎛️ Command Center
+# 🎛️ Command Center
 
 **Mission:** a funded PhD abroad (Fall 2028 intake). Everything you track, plan and study starts here.
 Pin this tab, or set it as your homepage (Settings → Core plugins → Homepage).
@@ -89,7 +89,7 @@ async function ensure(p) {
 }
 async function addTask(p, text) {
   const f = await ensure(p);
-  await app.vault.process(f, s => {
+  await vaultProcess(f, s => {
     const lines = s.split("\n");
     let h = lines.findIndex(l => l.trim() === p.heading);
     if (h < 0) { lines.push("", p.heading); h = lines.length - 1; }
@@ -123,7 +123,7 @@ async function linkTopics(p, v) {
 }
 // ---- weekly/monthly → today ----
 const FROM_RE = /\s*\[from:: (week|month)\]/;
-const strip = s => s.replace(FROM_RE, "").replace(/\s+$/, "");
+const strip = s => s.replace(FROM_RE, "").replace(/^⭐ /, "").replace(/\s+$/, "");
 const SRC = { week: PLANS[1], month: PLANS[2] };
 // sync: a pulled task ticked today → tick the original in the week/month plan
 async function syncBack() {
@@ -141,22 +141,39 @@ async function syncBack() {
 }
 await syncBack();
 // ---- clickable to-dos: the checkbox or the row toggles the task in its note ----
+async function vaultProcess(f, fn) {
+  await app.vault.process(f, fn);
+  app.workspace.trigger("dataview:refresh-views");
+}
 async function setTask(p, line, done) {
   const f = app.vault.getAbstractFileByPath(p.path);
   if (!f) return;
-  await app.vault.process(f, s => {
+  await vaultProcess(f, s => {
     const lines = s.split("\n");
     if (/^\s*- \[.\]/.test(lines[line] || "")) lines[line] = lines[line].replace(/- \[.\]/, done ? "- [x]" : "- [ ]");
     return lines.join("\n");
   });
 }
+const isTop = s => /^⭐ /.test(s);
+async function editTask(path, line) {
+  const f = app.vault.getAbstractFileByPath(path);
+  if (!f) return;
+  await vaultProcess(f, s => {
+    const lines = s.split("\n");
+    if (/^\s*- \[.\]/.test(lines[line] || "")) lines[line] = lines[line].replace(/^(\s*- \[.\] )(⭐ )?/, (m, pre, star) => star ? pre : pre + "⭐ ");
+    return lines.join("\n");
+  });
+}
 async function renderTodos(p, tasks) {
+  const list = tasks.array().slice().sort((a, b) => Number(isTop(b.text)) - Number(isTop(a.text)));
+  const topCount = list.filter(x => !x.completed && isTop(x.text)).length;
   const box = dv.el("div", "", { attr: { style: "display:flex;flex-direction:column;gap:2px;margin:0 0 6px" } });
-  for (const t of tasks.array()) {
-    const row = box.createEl("div", { attr: { style: "display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding:2px 4px;border-radius:6px" } });
+  for (const t of list) {
+    let top = isTop(t.text);
+    const row = box.createEl("div", { attr: { style: "display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding:3px 6px;border-radius:6px;border-left:3px solid " + (top ? "#fbbf24;background:rgba(251,191,36,.14)" : "transparent") } });
     const cb = row.createEl("input", { type: "checkbox", attr: { style: "margin-top:5px;cursor:pointer" } });
     cb.checked = !!t.completed;
-    const label = row.createEl("span", { attr: { style: t.completed ? "flex:1;text-decoration:line-through;opacity:.6" : "flex:1" } });
+    const label = row.createEl("span", { attr: { style: "flex:1;" + (top ? "font-weight:600;" : "") } });
     const clean = t.text.replace(/\s*\[from:: (week|month)\]/, "");
     let last = 0;
     for (const m of clean.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)) {
@@ -167,15 +184,90 @@ async function renderTodos(p, tasks) {
       last = m.index + m[0].length;
     }
     if (last < clean.length) label.appendChild(document.createTextNode(clean.slice(last)));
+    const star = row.createEl("button", { text: top ? "★" : "☆", attr: { style: "padding:0 6px;font-size:15px;line-height:1.4;" + (top ? "color:#fbbf24;" : "") } });
+    const paintDone = () => {
+      label.style.textDecoration = cb.checked ? "line-through" : "none";
+      label.style.opacity = cb.checked ? ".6" : "1";
+    };
+    const paintTop = () => {
+      star.textContent = top ? "★" : "☆";
+      star.title = top ? "Remove top priority" : "Mark as top priority";
+      star.style.color = top ? "#fbbf24" : "";
+      row.style.background = top ? "rgba(251,191,36,.14)" : "";
+      row.style.borderLeftColor = top ? "#fbbf24" : "transparent";
+      label.style.fontWeight = top ? "600" : "400";
+    };
+    paintDone();
+    star.onclick = async e => {
+      e.stopPropagation();
+      if (!top && p === PLANS[0] && topCount >= 3) { new Notice("Top 3 are already set. Remove one first."); return; }
+      top = !top;
+      paintTop();
+      try { await editTask(p.path, t.line); } catch (err) { new Notice("Could not update: " + err.message); }
+    };
     const save = async () => {
-      await setTask(p, t.line, cb.checked);
-      if (/\[from:: (week|month)\]/.test(t.text)) await syncBack();
+      paintDone();
+      try {
+        await setTask(p, t.line, cb.checked);
+        if (/\[from:: (week|month)\]/.test(t.text)) await syncBack();
+      } catch (err) { new Notice("Could not update: " + err.message); }
     };
     cb.onchange = save;
     row.onclick = async e => {
-      if (e.target === cb || (e.target.closest && e.target.closest("a"))) return;
+      if (e.target.closest && e.target.closest("button, input, a")) return;
       cb.checked = !cb.checked;
       await save();
+    };
+  }
+}
+function renderDueByDay(p) {
+  const isWeek = p === PLANS[1];
+  const from = (isWeek ? m().startOf("isoWeek") : m().startOf("month")).format("YYYY-MM-DD");
+  const to = (isWeek ? m().endOf("isoWeek") : m().endOf("month")).format("YYYY-MM-DD");
+  const due = dv.pages().file.tasks.where(t => !t.completed && t.due).array()
+    .map(t => ({ t, day: dv.date(t.due) ? dv.date(t.due).toFormat("yyyy-MM-dd") : "" }))
+    .filter(x => x.day >= from && x.day <= to);
+  const label = isWeek ? "this week" : "this month";
+  if (!due.length) { dv.paragraph(`<small>No due work ${label}.</small>`); return; }
+  const title = `📋 Due work ${label} (${due.length})`;
+  const det = isWeek ? null : dv.el("details", "");   // week: always shown; month: toggle
+  if (det) det.createEl("summary", { text: title, attr: { style: "cursor:pointer;font-weight:600;margin:6px 0" } });
+  else dv.header(5, title);
+  const prevC = dv.container; if (det) dv.container = det;
+  try {
+    const today = m().format("YYYY-MM-DD");
+    const days = [...new Set(due.map(x => x.day))].sort();
+    for (const d of days) {
+      const list = due.filter(x => x.day === d).map(x => x.t);
+      dv.header(6, `${m(d, "YYYY-MM-DD").format("ddd D MMM")}${d === today ? " · today" : ""} (${list.length})`);
+      dv.taskList(dv.array(list), false);
+    }
+  } finally { if (det) dv.container = prevC; }
+}
+async function renderToWeek() {
+  const mp = dv.page(PLANS[2].path.replace(/\.md$/, ""));
+  if (!mp) return;
+  const wk = dv.page(PLANS[1].path.replace(/\.md$/, ""));
+  const inWeek = new Set(wk ? wk.file.tasks.map(t => strip(t.text)).array() : []);
+  const open = mp.file.tasks.where(t => !t.completed && t.text.trim()).array();
+  if (!open.length) return;
+  dv.paragraph("<small><b>➕ Move to this week</b></small>");
+  for (const t of open) {
+    const base = strip(t.text);
+    const row = dv.el("div", "", { attr: { style: "display:flex;gap:8px;align-items:center;padding:2px 0" } });
+    const done = inWeek.has(base);
+    const b = row.createEl("button", { text: done ? "✓ in week" : "➕ This week", attr: { style: "padding:1px 8px;font-size:12px" } });
+    b.disabled = done;
+    row.createEl("span", { text: base.replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, "$1"), attr: { style: "flex:1" } });
+    b.onclick = async () => {
+      b.disabled = true;
+      try {
+        await addTask(PLANS[1], base);
+        await linkTopics(PLANS[1], base);
+        b.textContent = "✓ in week";
+        app.workspace.trigger("dataview:refresh-views");
+        new Notice("Added to this week ✓");
+      } catch (e) { new Notice("Could not add: " + e.message); b.disabled = false; }
     };
   }
 }
@@ -207,15 +299,21 @@ function renderPull() {
   }
 }
 for (const p of PLANS) {
+  let det = null, prevC = null;
+  if (p === PLANS[2]) {
+    det = dv.el("details", "");
+    det.createEl("summary", { text: `${p.title} · ${p.sub}`, attr: { style: "cursor:pointer;font-weight:600;margin:8px 0" } });
+    prevC = dv.container; dv.container = det;
+  }
   dv.header(3, `${p.title} <small style="font-weight:normal;opacity:.7">· ${p.sub}</small>`);
   const page = dv.page(p.path.replace(/\.md$/, ""));
   const tasks = page ? page.file.tasks.where(t => t.text.trim()) : [];
   const total = tasks.length, done = page ? tasks.where(t => t.completed).length : 0;
   if (page) {
     dv.paragraph(`${barHtml(done, total)} · ${dv.fileLink(p.path, false, "open note")}`);
-    if (total) await renderTodos(p, tasks); else dv.paragraph("<small>Nothing planned yet.</small>");
+    if (total) await renderTodos(p, tasks); else dv.paragraph("<small>No to-dos written here yet. Your due work is listed below.</small>");
   } else {
-    dv.paragraph("<small>Nothing planned yet. Add the first task below and the note is created for you.</small>");
+    dv.paragraph("<small>No to-dos written here yet. Your due work is listed below.</small>");
   }
   if (p === PLANS[0]) renderPull();
   const wrap = dv.el("div", "", { attr: { style: "position:relative;margin:4px 0 14px" } });
@@ -287,6 +385,9 @@ for (const p of PLANS) {
     else if (open && e.key === "Escape") { e.preventDefault(); close(); }
     else if (e.key === "Enter") { e.preventDefault(); go(); }
   });
+  if (p !== PLANS[0]) renderDueByDay(p);
+  if (p === PLANS[2]) await renderToWeek();
+  if (det) dv.container = prevC;
 }
 // carry-over: only yesterday's unfinished to-dos, each with an option to add it to today
 const today = dv.date("today");
@@ -336,7 +437,7 @@ if (old.length) {
 const INBOX = "obsidian/Life Tracker/Tasks/Task Inbox.md";
 const today = dv.date("today");
 const tk = today.toISODate();
-const wk = today.plus({ days: 7 }).toISODate();
+const we = today.endOf("week").toISODate();
 const row = dv.el("div", "", { attr: { style: "display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px" } });
 const txt = row.createEl("input", { type: "text", attr: { placeholder: "Add a task…", style: "flex:1;min-width:180px;padding:4px 8px" } });
 const dt = row.createEl("input", { type: "date", attr: { value: tk, style: "padding:4px 8px" } });
@@ -357,17 +458,71 @@ btn.onclick = add;
 txt.addEventListener("keydown", e => { if (e.key === "Enter") add(); });
 const k = t => { const d = dv.date(t.due); return d ? d.toFormat("yyyy-MM-dd") : ""; };
 const all = dv.pages().file.tasks.where(t => !t.completed && t.due).array().filter(t => k(t) !== "");
-const by = (a, b) => (k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0);
+const by = (x, y) => (k(x) < k(y) ? -1 : k(x) > k(y) ? 1 : 0);
 const overdue = all.filter(t => k(t) < tk).sort(by);
 const todays = all.filter(t => k(t) === tk);
-const next = all.filter(t => k(t) > tk && k(t) <= wk).sort(by);
+const thisWeek = all.filter(t => k(t) > tk && k(t) <= we).sort(by);
+const later = all.filter(t => k(t) > we).sort(by);
+async function editInbox(t, fn) {
+  const f = app.vault.getAbstractFileByPath(t.path);
+  if (!f) return;
+  await app.vault.process(f, s => {
+    const lines = s.split("\n");
+    if (/^\s*- \[.\]/.test(lines[t.line] || "")) lines[t.line] = fn(lines[t.line]);
+    return lines.join("\n");
+  });
+  app.workspace.trigger("dataview:refresh-views");
+}
 dv.header(4, `🔴 Overdue (${overdue.length})`);
-overdue.length ? dv.taskList(overdue, true) : dv.paragraph("<small>Nothing overdue 🎉</small>");
+if (!overdue.length) dv.paragraph("<small>Nothing overdue 🎉</small>");
+for (const t of overdue) {
+  const row = dv.el("div", "", { attr: { style: "display:flex;gap:8px;align-items:center;padding:2px 0" } });
+  const cb = row.createEl("input", { type: "checkbox" });
+  cb.onchange = () => editInbox(t, l => l.replace(/- \[ \]/, "- [x]"));
+  row.createEl("span", { text: `${t.text.replace(/\s*\[due:: [^\]]*\]/, "").trim()}  · due ${k(t)}`, attr: { style: "flex:1" } });
+  const mv = row.createEl("button", { text: "→ Today", attr: { style: "padding:1px 8px;font-size:12px" } });
+  mv.onclick = () => editInbox(t, l => l.replace(/\[due:: \d{4}-\d{2}-\d{2}\]/, `[due:: ${tk}]`));
+}
 dv.header(4, `📌 Today (${todays.length})`);
 todays.length ? dv.taskList(todays, true) : dv.paragraph("<small>Nothing due today.</small>");
-dv.header(4, `📆 Next 7 days (${next.length})`);
-next.length ? dv.taskList(next, true) : dv.paragraph("<small>Nothing due in the next 7 days.</small>");
+const fold = (title, list) => {
+  const det = dv.el("details", "");
+  det.createEl("summary", { text: `${title} (${list.length})`, attr: { style: "cursor:pointer;font-weight:600;margin:6px 0" } });
+  const prev = dv.container;
+  dv.container = det;
+  try { list.length ? dv.taskList(list, true) : dv.paragraph("<small>Nothing here.</small>"); }
+  finally { dv.container = prev; }
+};
+fold("📆 Later", later);
 ```
+
+## 🎯 Targets (this week & month)
+```dataviewjs
+const today = dv.date("today");
+const wk = today.toFormat("kkkk-'W'WW"), mo = today.toFormat("yyyy-MM");
+const plans = dv.pages().where(p => p.type === "weekly-plan" || p.type === "monthly-plan");
+const W = plans.where(p => p.type === "weekly-plan" && String(p.week) === wk).first();
+const M = plans.where(p => p.type === "monthly-plan" && String(p.month).slice(0, 7) === mo).first();
+const days = dv.pages().where(d => d.date && d.file.path.includes("Journal/Daily"));
+const f1 = n => (Math.round(n * 10) / 10).toFixed(1);
+const bar = (a, t) => { if (!(t > 0)) return "set a target in the plan"; const r = Math.min(a / t, 1), n = Math.round(r * 10); return "█".repeat(n) + "░".repeat(10 - n) + " " + Math.round(a / t * 100) + "%"; };
+const rows = [];
+const add = (label, plan, start, end) => {
+  if (!plan) { rows.push([label, "—", "—", "no plan note yet (open This week / This month)"]); return; }
+  const inP = days.where(d => d.date >= start && d.date <= end).array();
+  const km = inP.reduce((s, d) => s + (Number(d.running_km) || 0), 0);
+  const st = inP.reduce((s, d) => s + (Number(d.study_hours) || 0), 0);
+  const rt = Number(plan.run_target_km) || 0, stt = Number(plan.study_target_h) || 0;
+  rows.push([`${label} · 🏃 Running (km)`, f1(km), f1(rt), bar(km, rt)]);
+  rows.push([`${label} · 📚 Study (h)`, f1(st), f1(stt), bar(st, stt)]);
+};
+const wStart = today.startOf("week");
+add(W ? dv.fileLink(W.file.path, false, "Week " + wk.slice(-2)) : "Week " + wk.slice(-2), W, wStart, wStart.plus({ days: 6 }).endOf("day"));
+add(M ? dv.fileLink(M.file.path, false, today.toFormat("LLLL")) : today.toFormat("LLLL"), M, today.startOf("month"), today.endOf("month"));
+dv.table(["Target", "Actual", "Goal", "Progress"], rows);
+```
+
+## 📊 Charts & dashboards
 
 ## 🔥 Consistency
 ```dataviewjs
@@ -471,17 +626,30 @@ const weekStart = today.minus({ days: (today.weekday + 6) % 7 });
 const monthStart = today.startOf("month");
 const mLog = logged(monthStart, today);
 const mAvg = mLog.length ? mLog.reduce((s, p) => s + hrs(p), 0) / mLog.length : 0;
+const _plans = dv.pages().where(p => p.type === "weekly-plan" || p.type === "monthly-plan");
+const _W = _plans.where(p => p.type === "weekly-plan" && String(p.week) === today.toFormat("kkkk-'W'WW")).first();
+const _M = _plans.where(p => p.type === "monthly-plan" && String(p.month).slice(0, 7) === today.toFormat("yyyy-MM")).first();
+const tgt = (plan, key) => plan ? (Number(plan[key]) || 0) : 0;
+const addTarget = (card, actual, target, unit, color) => {
+  const box = card.createEl("div", { attr: { style: "margin-top:8px" } });
+  if (!(target > 0)) { box.createEl("div", { text: "🎯 no target set", attr: { style: "font-size:11px;opacity:.5" } }); return; }
+  const pct = Math.round(actual / target * 100);
+  box.createEl("div", { text: `🎯 ${(Math.round(actual * 10) / 10).toFixed(1)} / ${target} ${unit} · ${pct}%`, attr: { style: "font-size:12px;font-weight:600;color:" + color } });
+  const track = box.createEl("div", { attr: { style: "height:6px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:4px;overflow:hidden" } });
+  track.createEl("div", { attr: { style: `height:100%;width:${Math.min(pct, 100)}%;background:${color};border-radius:4px` } });
+};
 const cards = [
-  ["This week", `${f1(sum(weekStart, today))} h`, "total study time"],
-  ["This month", `${f1(sum(monthStart, today))} h`, "total study time"],
-  ["Avg per study day", `${f1(mAvg)} h`, `${mLog.length} day(s) logged this month`],
+  ["This week", `${f1(sum(weekStart, today))} h`, "total study time", sum(weekStart, today), tgt(_W, "study_target_h")],
+  ["This month", `${f1(sum(monthStart, today))} h`, "total study time", sum(monthStart, today), tgt(_M, "study_target_h")],
+  ["Avg per study day", `${f1(mAvg)} h`, `${mLog.length} day(s) logged this month`, null, null],
 ];
 const wrap = dv.el("div", "", { attr: { style: "display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px" } });
-for (const [label, big, sub] of cards) {
+for (const [label, big, sub, act, tg] of cards) {
   const c = wrap.createEl("div", { attr: { style: "flex:1;min-width:150px;background:var(--background-secondary);border-radius:12px;padding:12px 14px;border-left:4px solid #86efac" } });
   c.createEl("div", { text: label, attr: { style: "font-size:11px;opacity:.6;text-transform:uppercase;letter-spacing:.06em" } });
   c.createEl("div", { text: big, attr: { style: "font-size:24px;font-weight:700;margin-top:2px" } });
   c.createEl("div", { text: sub, attr: { style: "font-size:12px;opacity:.75;margin-top:2px" } });
+  if (act !== null) addTarget(c, act, tg, "h", "#86efac");
 }
 const byDay = {}; for (const p of days) byDay[p.date.toFormat("yyyy-MM-dd")] = hrs(p);
 dv.paragraph("<b>This month</b> <small style=\"opacity:.6\">· hours studied per day</small>");
@@ -529,17 +697,30 @@ const fmtT = n => { const h = Math.floor(n / 60), m = Math.round(n % 60); return
 const pace = (k, mn) => { if (!(k > 0 && mn > 0)) return "no pace yet"; const s = Math.round(mn / k * 60); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} /km`; };
 const weekStart = today.minus({ days: (today.weekday + 6) % 7 });
 const monthStart = today.startOf("month");
+const _plans = dv.pages().where(p => p.type === "weekly-plan" || p.type === "monthly-plan");
+const _W = _plans.where(p => p.type === "weekly-plan" && String(p.week) === today.toFormat("kkkk-'W'WW")).first();
+const _M = _plans.where(p => p.type === "monthly-plan" && String(p.month).slice(0, 7) === today.toFormat("yyyy-MM")).first();
+const tgt = (plan, key) => plan ? (Number(plan[key]) || 0) : 0;
+const addTarget = (card, actual, target, unit, color) => {
+  const box = card.createEl("div", { attr: { style: "margin-top:8px" } });
+  if (!(target > 0)) { box.createEl("div", { text: "🎯 no target set", attr: { style: "font-size:11px;opacity:.5" } }); return; }
+  const pct = Math.round(actual / target * 100);
+  box.createEl("div", { text: `🎯 ${(Math.round(actual * 10) / 10).toFixed(1)} / ${target} ${unit} · ${pct}%`, attr: { style: "font-size:12px;font-weight:600;color:" + color } });
+  const track = box.createEl("div", { attr: { style: "height:6px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:4px;overflow:hidden" } });
+  track.createEl("div", { attr: { style: `height:100%;width:${Math.min(pct, 100)}%;background:${color};border-radius:4px` } });
+};
 const cards = [
-  ["This week", sum(weekStart, today, km), sum(weekStart, today, mins)],
-  ["This month", sum(monthStart, today, km), sum(monthStart, today, mins)],
-  ["All time", days.array().reduce((s, p) => s + km(p), 0), days.array().reduce((s, p) => s + mins(p), 0)],
+  ["This week", sum(weekStart, today, km), sum(weekStart, today, mins), tgt(_W, "run_target_km")],
+  ["This month", sum(monthStart, today, km), sum(monthStart, today, mins), tgt(_M, "run_target_km")],
+  ["All time", days.array().reduce((s, p) => s + km(p), 0), days.array().reduce((s, p) => s + mins(p), 0), null],
 ];
 const wrap = dv.el("div", "", { attr: { style: "display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px" } });
-for (const [label, k, mn] of cards) {
+for (const [label, k, mn, tg] of cards) {
   const c = wrap.createEl("div", { attr: { style: "flex:1;min-width:150px;background:var(--background-secondary);border-radius:12px;padding:12px 14px;border-left:4px solid #7dd3fc" } });
   c.createEl("div", { text: label, attr: { style: "font-size:11px;opacity:.6;text-transform:uppercase;letter-spacing:.06em" } });
   c.createEl("div", { text: `${(Math.round(k * 10) / 10).toFixed(1)} km`, attr: { style: "font-size:24px;font-weight:700;margin-top:2px" } });
   c.createEl("div", { text: `⏱ ${fmtT(mn)}  ·  ⚡ ${pace(k, mn)}`, attr: { style: "font-size:12px;opacity:.75;margin-top:2px" } });
+  if (tg !== null) addTarget(c, k, tg, "km", "#7dd3fc");
 }
 const byDay = {}; for (const p of days) byDay[p.date.toFormat("yyyy-MM-dd")] = km(p);
 dv.paragraph("<b>This month</b> <small style=\"opacity:.6\">· km per day</small>");

@@ -10,6 +10,7 @@ updated: 2026-11-11
 ---
 # Phase 13 - 1-D Dynamic Programming
 
+
 **Goal:** Define the state as one index and write the recurrence.
 
 Back to [[DSA Roadmap Home]] · [[How to Use the DSA Roadmap]]

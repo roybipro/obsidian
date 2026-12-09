@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Time-Series Forecasting Basics (Optional)
 
+
 **Phase:** [[Phase 2 - Classical ML]] · **Previous:** [[Error Analysis and Interpretability]] · **Next:** [[Project - ML Algorithms from Scratch]]
 **My Life Tracker notes:** [[AI for Stock Market Forecasting in Emerging Economies]]
 

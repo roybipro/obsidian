@@ -10,6 +10,7 @@ updated: 2026-11-11
 ---
 # Phase 10 - Backtracking
 
+
 **Goal:** Build candidates one choice at a time and undo each choice.
 
 Back to [[DSA Roadmap Home]] · [[How to Use the DSA Roadmap]]

@@ -10,6 +10,7 @@ updated: 2026-11-11
 ---
 # Phase 14 - 2-D Dynamic Programming
 
+
 **Goal:** Define the state as two indices (or index plus amount) and fill a table.
 
 Back to [[DSA Roadmap Home]] · [[How to Use the DSA Roadmap]]

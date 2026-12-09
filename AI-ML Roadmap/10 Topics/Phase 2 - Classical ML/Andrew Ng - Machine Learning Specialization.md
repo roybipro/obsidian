@@ -6,7 +6,7 @@ kind: course
 order: 13
 status: in-progress
 confidence:
-started: 2026-11-22
+started: 2026-11-28
 completed:
 resource: https://www.coursera.org/specializations/machine-learning-introduction
 github:
@@ -17,6 +17,7 @@ tags:
 updated: 2026-11-11
 ---
 # Andrew Ng - Machine Learning Specialization
+
 
 **Phase:** [[Phase 2 - Classical ML]] · **Previous:** [[Project - Messy Dataset EDA]] · **Next:** [[ISLP - Intro to Statistical Learning (Python)]]
 

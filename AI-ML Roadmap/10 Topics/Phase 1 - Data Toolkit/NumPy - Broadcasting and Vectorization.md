@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # NumPy - Broadcasting and Vectorization
 
+
 **Phase:** [[Phase 1 - Data Toolkit]] · **Previous:** [[Jupyter, Colab, Environments and Git for ML]] · **Next:** [[pandas - Cleaning, Joins and Groupby]]
 **My Life Tracker notes:** [[NumPy (Phitron Module 07)]]
 

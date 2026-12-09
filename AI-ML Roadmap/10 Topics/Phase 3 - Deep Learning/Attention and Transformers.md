@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Attention and Transformers
 
+
 **Phase:** [[Phase 3 - Deep Learning]] · **Previous:** [[RNNs and LSTMs]] · **Next:** [[Transfer Learning]]
 **My Life Tracker notes:** [[Transformers and attention from scratch]]
 

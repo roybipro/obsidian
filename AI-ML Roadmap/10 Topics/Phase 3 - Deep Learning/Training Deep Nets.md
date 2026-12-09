@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Training Deep Nets
 
+
 **Phase:** [[Phase 3 - Deep Learning]] · **Previous:** [[MLPs and Backpropagation]] · **Next:** [[Regularization and Generalization in Deep Nets]]
 
 ## 🎯 Goal

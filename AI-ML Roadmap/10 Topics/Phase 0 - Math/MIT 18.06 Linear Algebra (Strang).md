@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # MIT 18.06 Linear Algebra (Strang)
 
+
 **Phase:** [[Phase 0 - Math]] · **Previous:** [[Essence of Linear Algebra (3Blue1Brown)]] · **Next:** [[Probability and Statistics]]
 
 > [!tip] Why this matters

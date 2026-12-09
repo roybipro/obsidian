@@ -28,9 +28,11 @@ await dv.view("obsidian/Life Tracker/_views/nt", { kind: "mood" })
 > Tick your habits in the **Properties** above (English, paper, LeetCode, deep study, exercise, running, sleep, plan). They feed the Home dashboard and the [[📅 Monthly Tracker]].
 
 ## 🎯 Top 3 priorities
-1. 
-2. 
-3. 
+```dataviewjs
+const top = dv.current().file.tasks.where(t => /^⭐ /.test(t.text)).array().slice(0, 3);
+if (!top.length) dv.paragraph("<small>Star a to-do (☆ → ★) in the Command Center planner and it appears here.</small>");
+else dv.list(top.map(t => (t.completed ? "✅ " : "") + t.text.replace(/^⭐ /, "")));
+```
 
 ## ✅ Today's to-do
 - [ ] 

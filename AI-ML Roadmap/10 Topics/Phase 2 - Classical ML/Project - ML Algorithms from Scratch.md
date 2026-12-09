@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Project - ML Algorithms from Scratch
 
+
 **Phase:** [[Phase 2 - Classical ML]] · **Previous:** [[Time-Series Forecasting Basics (Optional)]] · **Next:** [[Project - End-to-End ML Pipeline]]
 
 ## 🎯 Goal

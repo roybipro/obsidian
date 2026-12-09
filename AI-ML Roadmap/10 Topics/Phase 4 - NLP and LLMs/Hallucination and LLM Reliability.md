@@ -15,6 +15,7 @@ updated: 2026-11-11
 ---
 # Hallucination and LLM Reliability
 
+
 **Phase:** [[Phase 4 - NLP and LLMs]] · **Previous:** [[Bangla NLP]] · **Next:** [[Responsible AI]]
 **My Life Tracker notes:** [[Hallucination detection for Bangla LLM outputs]]
 

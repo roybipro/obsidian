@@ -10,6 +10,7 @@ updated: 2026-11-11
 ---
 # Phase 15 - Greedy
 
+
 **Goal:** Make the locally best choice and prove it cannot hurt the global answer.
 
 Back to [[DSA Roadmap Home]] · [[How to Use the DSA Roadmap]]
