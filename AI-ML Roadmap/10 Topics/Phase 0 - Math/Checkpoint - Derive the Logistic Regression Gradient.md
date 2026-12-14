@@ -1,16 +1,19 @@
 ---
 type: topic
 phase: 0
-phase_name: "Phase 0 - Math"
+phase_name: Phase 0 - Math
 kind: milestone
 order: 7
-status: not-started
+status: in-progress
 confidence:
-started:
+started: 2026-12-14
 completed:
-resource: 
+resource:
 github:
-tags: [roadmap, phase/0, kind/milestone]
+tags:
+  - roadmap
+  - phase/0
+  - kind/milestone
 updated: 2026-11-11
 ---
 # Checkpoint - Derive the Logistic Regression Gradient

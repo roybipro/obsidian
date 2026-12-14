@@ -11,7 +11,7 @@ tags:
   - phase/1
 updated: 2026-11-11
 ---
-# Phase 1 - Arrays & Hashing
+I # Phase 1 - Arrays & Hashing
 
 
 **Goal:** Turn O(n²) scans into O(n) with hash tables.

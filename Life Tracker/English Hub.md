@@ -23,5 +23,10 @@ dv.table(['Month','Minutes','Hours'], Object.keys(g).sort().reverse().map(m=>[m,
 - Mon: Listening Sections 3–4 · Tue: Writing Task 2 · Wed: Speaking Part 2 recording
 - Thu: Academic reading (timed) · Fri: Writing Task 1 · Sat: Full section mock · Sun: Review mistakes
 
+## English for remote job interviews
+The [[ML Job Plan]] schedules English every day, aimed at remote interviews and IELTS together:
+- Mon listening (commute) · Tue writing about the day's topic · Wed 2-minute spoken explanation · Thu tech reading · Fri IELTS Task 2 or blog writing · Sat mock interview answers (STAR) · Sun mistakes review + IELTS section
+- Goal by week 19: explain any of your projects for 5 minutes, clearly, without notes.
+
 ## Recurring mistakes
 - 

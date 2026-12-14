@@ -57,9 +57,13 @@ function linkEl(parent, page, text, cls) {
 const html = (el, s) => { el.innerHTML = s; return el; };
 const label = text => { if (text) dv.el("div", text, { cls: "nt-label" }); };
 
+// sleep: hours come from sleep_time + wake_time (older notes: sleep_hours)
+const ntClock = v => { if (v === null || v === undefined || v === "") return null; if (typeof v === "number") { if (v <= 24) return v * 60; if (v < 2400 && v % 100 < 60) return Math.floor(v / 100) * 60 + v % 100; return null; } const s = v.toFormat ? v.toFormat("HH:mm") : String(v); const m = s.trim().toLowerCase().replace(/\s+/g, "").match(/^(\d{1,2})(?:[:.]?(\d{2}))?(am|pm)?$/); if (!m) return null; let h = +m[1], mi = +(m[2] || 0); if (h > 23 || mi > 59) return null; if (m[3] === "pm" && h < 12) h += 12; if (m[3] === "am" && h === 12) h = 0; return h * 60 + mi; };
+const ntSleepH = p => { if (!p) return 0; const a = ntClock(p.sleep_time), b = ntClock(p.wake_time); if (a !== null && b !== null) { let d = (b - a + 2880) % 1440 || 1440; if (d > 960 && a <= 720) d = (b - a - 720 + 2880) % 1440 || 1440; return d > 960 ? 0 : Math.round(d / 6) / 10; } const v = Number(p.sleep_hours) || 0; return v > 0 && v <= 16 ? v : 0; };
+const ntOn = (p, h) => h === "sleep" ? (p.sleep === true || ntSleepH(p) >= 7) : p[h] === true;
 const HABITS = ["english", "paper", "leetcode", "deep_study", "exercise", "running", "sleep", "plan"];
 const HLABEL = { english: "English", paper: "Paper", leetcode: "LeetCode", deep_study: "Deep study", exercise: "Exercise", running: "Running", sleep: "Sleep", plan: "Plan" };
-const score = p => HABITS.filter(h => p[h] === true).length / HABITS.length;
+const score = p => HABITS.filter(h => ntOn(p, h)).length / HABITS.length;
 const dailies = () => dv.pages(`"${ROOT}/Journal/Daily"`).where(p => p.date);
 
 // ---------- stats: Notion-style KPI tiles ----------
@@ -147,23 +151,44 @@ else if (I.kind === "table") {
 // ---------- phases: roadmap progress by phase ----------
 else if (I.kind === "phases") {
   label(I.title);
-  const isDSA = I.roadmap === "dsa";
-  const items = isDSA
-    ? dv.pages('"obsidian/DSA Roadmap/20 Problems"').where(p => p.type === "problem")
-    : dv.pages('"obsidian/AI-ML Roadmap/10 Topics"').where(p => p.type === "topic");
-  const doneSet = isDSA ? ["solved", "mastered"] : ["done"];
+  const R = I.roadmap === "dsa" ? "dsa" : I.roadmap === "genai" ? "genai" : "aiml";
+  const SRC = {
+    dsa: ['"obsidian/DSA Roadmap/20 Problems"', "problem", '"obsidian/DSA Roadmap/10 Topics"'],
+    aiml: ['"obsidian/AI-ML Roadmap/10 Topics"', "topic", '"obsidian/AI-ML Roadmap/00 Phases"'],
+    genai: ['"obsidian/AI-ML Roadmap/GenAI Roadmap/10 Topics"', "topic", '"obsidian/AI-ML Roadmap/GenAI Roadmap/00 Phases"'],
+  }[R];
+  const items = dv.pages(SRC[0]).where(p => p.type === SRC[1]);
+  const doneSet = R === "dsa" ? ["solved", "mastered"] : ["done"];
+  const IDLE = ["", "not-started", "not started", "todo", "to-do", "undefined", "null"];
+  // "Started" evidence: a ticked task anywhere that links the note (daily to-dos, plan weeks, Task Inbox),
+  // the note listed in a daily note's `topics`, a ticked checkbox inside the note, or a `started` date.
+  const touched = new Set();
+  const mark = l => { if (!l || !l.path) return; const pg = dv.page(l.path); touched.add(pg ? pg.file.path : l.path); };
+  for (const t of dv.pages().file.tasks.where(t => t.completed)) for (const l of (t.outlinks || [])) mark(l);
+  for (const d of dailies()) { const tp = d.topics; if (tp) for (const l of (Array.isArray(tp) ? tp : (tp.values || [tp]))) mark(l); }
+  for (const li of dailies().file.lists.where(li => /^(💡|🛠️|❓)/.test(li.text || ""))) for (const l of (li.outlinks || [])) mark(l);
+  const isDone = x => doneSet.includes(String(x.status || "").toLowerCase());
+  const evidence = x => touched.has(x.file.path) || !!x.started || x.file.tasks.some(t => t.completed);
+  const isStarted = x => !isDone(x) && (!IDLE.includes(String(x.status ?? "").toLowerCase()) || evidence(x));
+  // Topic notes that show evidence but still say not-started get status: in-progress (+ started date), once.
+  window.__ntAutoStart ??= new Set();
+  if (R !== "dsa") for (const x of items) {
+    if (isDone(x) || !IDLE.includes(String(x.status ?? "").toLowerCase()) || !evidence(x) || window.__ntAutoStart.has(x.file.path)) continue;
+    window.__ntAutoStart.add(x.file.path);
+    const f = app.vault.getAbstractFileByPath(x.file.path);
+    if (f) app.fileManager.processFrontMatter(f, fm => { fm.status = "in-progress"; if (!fm.started) fm.started = window.moment().format("YYYY-MM-DD"); }).catch(() => {});
+  }
   const phaseNames = {};
-  const phasePages = isDSA ? dv.pages('"obsidian/DSA Roadmap/10 Topics"') : dv.pages('"obsidian/AI-ML Roadmap/00 Phases"');
-  for (const pp of phasePages) { const mm = pp.file.name.match(/^Phase (\d+) - /); if (mm) phaseNames[mm[1]] = pp; }
+  for (const pp of dv.pages(SRC[2])) { const mm = pp.file.name.match(/^Phase (\d+) - /); if (mm) phaseNames[mm[1]] = pp; }
   const groups = {};
   for (const it of items) { const k = String(it.phase ?? "?"); (groups[k] ??= []).push(it); }
   const keys = Object.keys(groups).sort((a, b) => Number(a) - Number(b));
   const rows = keys.map(k => {
-    const g = groups[k]; const done = g.filter(x => doneSet.includes(x.status)).length;
-    const doing = g.filter(x => x.status === "in-progress").length;
-    const pp = phaseNames[k];
-    const st = done === g.length ? "done" : (done || doing) ? "in-progress" : "not-started";
-    return [pp ? pp.file.link : `Phase ${k}`, pill(st), bar(done / g.length * 100, `${done}/${g.length}`)];
+    const g = groups[k], pp = phaseNames[k];
+    const done = g.filter(isDone).length, doing = g.filter(isStarted).length;
+    const phaseTouched = pp && touched.has(pp.file.path);
+    const st = done === g.length ? "done" : (done || doing || phaseTouched) ? "in-progress" : "not-started";
+    return [pp ? pp.file.link : `Phase ${k}`, pill(st), bar(done / g.length * 100, `${done}/${g.length}` + (doing ? ` · ${doing} started` : ""))];
   });
   dv.table(["Phase", "Status", "Progress"], rows);
 }
@@ -176,7 +201,7 @@ else if (I.kind === "habits") {
   const rows = [];
   for (let i = 0; i < n; i++) {
     const d = dv.date("today").minus({ days: i }); const p = map[d.toFormat("yyyy-MM-dd")];
-    const cells = HABITS.map(h => `<span class="nt-dot ${p && p[h] === true ? "on" : ""}" title="${HLABEL[h]}"></span>`);
+    const cells = HABITS.map(h => `<span class="nt-dot ${p && ntOn(p, h) ? "on" : ""}" title="${HLABEL[h]}"></span>`);
     const ME = { great: "🤩", good: "🙂", mixed: "🌗", bad: "😕", awful: "😫", okay: "😐", low: "😕" };
     const mood = p && p.mood ? (ME[String(p.mood).toLowerCase()] || String(p.mood)) : "";
     rows.push([p ? dv.fileLink(p.file.path, false, d.toFormat("ccc d LLL")) : `<span class="nt-muted">${d.toFormat("ccc d LLL")}</span>`, ...cells, mood, p ? bar(score(p) * 100) : "<span class='nt-muted'>no note</span>"]);
@@ -252,9 +277,9 @@ else if (I.kind === "hitrate") {
   const thisM = dv.date("today").toFormat("yyyy-MM"), lastM = dv.date("today").minus({ months: 1 }).toFormat("yyyy-MM");
   const inM = mm => all.where(p => p.date.toFormat("yyyy-MM") === mm);
   const cur = inM(thisM), prev = inM(lastM);
-  const rate = (g, h) => g.length ? Math.round(g.where(p => p[h] === true).length / g.length * 100) : null;
+  const rate = (g, h) => g.length ? Math.round(g.where(p => ntOn(p, h)).length / g.length * 100) : null;
   const wrap = dv.el("div", "", { attr: { style: "display:flex;flex-direction:column;gap:8px;margin:6px 0 12px;max-width:720px" } });
-  const rows = HABITS.map(h => ({ h, r: rate(cur, h) ?? 0, p: rate(prev, h), n: cur.where(p => p[h] === true).length })).sort((a, b) => b.r - a.r);
+  const rows = HABITS.map(h => ({ h, r: rate(cur, h) ?? 0, p: rate(prev, h), n: cur.where(p => ntOn(p, h)).length })).sort((a, b) => b.r - a.r);
   for (const { h, r, p, n } of rows) {
     const line = wrap.createEl("div", { attr: { style: "display:grid;grid-template-columns:110px 1fr 120px;gap:12px;align-items:center" } });
     line.createEl("div", { text: HLABEL[h], attr: { style: "font-weight:500" } });

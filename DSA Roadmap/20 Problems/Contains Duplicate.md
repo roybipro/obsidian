@@ -39,8 +39,8 @@ _Brute force first, then the key insight in one sentence._
 
 ## Attempt log
 | Date | Result | Time (min) | Notes |
-|---|---|---|---|
-|  |  |  |  |
+| ---- | ------ | ---------- | ----- |
+|      |        |            |       |
 
 ## Review
 - [ ] Explained it out loud without notes

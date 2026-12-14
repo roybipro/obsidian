@@ -1,13 +1,16 @@
 ---
 type: paper
-status: to-read
+status: done
 year: 2007
-link: 
-area: [research]
-topics: ["[[Reading Papers - Three-Pass Method]]"]
-reproduce: false
-date_read:
-tags: [paper]
+link:
+area:
+  - research
+topics:
+  - "[[Reading Papers - Three-Pass Method]]"
+reproduce: true
+date_read: 2026-12-09
+tags:
+  - paper
 ---
 # How to Read a Paper (Keshav)
 

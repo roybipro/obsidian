@@ -1,16 +1,19 @@
 ---
 type: topic
 phase: 1
-phase_name: "Phase 1 - Data Toolkit"
+phase_name: Phase 1 - Data Toolkit
 kind: topic
 order: 8
-status: not-started
+status: in-progress
 confidence:
-started:
+started: 2026-12-14
 completed:
-resource: 
+resource:
 github:
-tags: [roadmap, phase/1, kind/topic]
+tags:
+  - roadmap
+  - phase/1
+  - kind/topic
 updated: 2026-11-11
 ---
 # Jupyter, Colab, Environments and Git for ML

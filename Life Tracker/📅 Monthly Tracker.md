@@ -9,9 +9,13 @@ Fills in automatically from your daily notes. One row per month, no manual work.
 
 ## Month by month
 ```dataviewjs
+// sleep: hours come from sleep_time + wake_time (older notes: sleep_hours)
+const ntClock = v => { if (v === null || v === undefined || v === "") return null; if (typeof v === "number") { if (v <= 24) return v * 60; if (v < 2400 && v % 100 < 60) return Math.floor(v / 100) * 60 + v % 100; return null; } const s = v.toFormat ? v.toFormat("HH:mm") : String(v); const m = s.trim().toLowerCase().replace(/\s+/g, "").match(/^(\d{1,2})(?:[:.]?(\d{2}))?(am|pm)?$/); if (!m) return null; let h = +m[1], mi = +(m[2] || 0); if (h > 23 || mi > 59) return null; if (m[3] === "pm" && h < 12) h += 12; if (m[3] === "am" && h === 12) h = 0; return h * 60 + mi; };
+const ntSleepH = p => { if (!p) return 0; const a = ntClock(p.sleep_time), b = ntClock(p.wake_time); if (a !== null && b !== null) { let d = (b - a + 2880) % 1440 || 1440; if (d > 960 && a <= 720) d = (b - a - 720 + 2880) % 1440 || 1440; return d > 960 ? 0 : Math.round(d / 6) / 10; } const v = Number(p.sleep_hours) || 0; return v > 0 && v <= 16 ? v : 0; };
+const ntOn = (p, h) => h === "sleep" ? (p.sleep === true || ntSleepH(p) >= 7) : p[h] === true;
 const HABITS = ["english", "paper", "leetcode", "deep_study", "exercise", "running", "sleep", "plan"];
 const LABELS = {"english": "English 45m", "paper": "Read 1 paper", "leetcode": "LeetCode", "deep_study": "Deep study 90m", "exercise": "Exercise 30m", "running": "Running", "sleep": "Sleep 7h+", "plan": "Plan tomorrow"};
-const score = p => HABITS.filter(h => p[h] === true).length / HABITS.length;
+const score = p => HABITS.filter(h => ntOn(p, h)).length / HABITS.length;
 const days = dv.pages('"obsidian/Life Tracker/Journal/Daily"').where(p => p.date).sort(p => p.date, 'asc');
 
 const groups = {};
@@ -32,23 +36,31 @@ dv.table(['Month','Consistency','Days logged','80%+ days','English','Study','To-
 
 ## Habit breakdown per month
 ```dataviewjs
+// sleep: hours come from sleep_time + wake_time (older notes: sleep_hours)
+const ntClock = v => { if (v === null || v === undefined || v === "") return null; if (typeof v === "number") { if (v <= 24) return v * 60; if (v < 2400 && v % 100 < 60) return Math.floor(v / 100) * 60 + v % 100; return null; } const s = v.toFormat ? v.toFormat("HH:mm") : String(v); const m = s.trim().toLowerCase().replace(/\s+/g, "").match(/^(\d{1,2})(?:[:.]?(\d{2}))?(am|pm)?$/); if (!m) return null; let h = +m[1], mi = +(m[2] || 0); if (h > 23 || mi > 59) return null; if (m[3] === "pm" && h < 12) h += 12; if (m[3] === "am" && h === 12) h = 0; return h * 60 + mi; };
+const ntSleepH = p => { if (!p) return 0; const a = ntClock(p.sleep_time), b = ntClock(p.wake_time); if (a !== null && b !== null) { let d = (b - a + 2880) % 1440 || 1440; if (d > 960 && a <= 720) d = (b - a - 720 + 2880) % 1440 || 1440; return d > 960 ? 0 : Math.round(d / 6) / 10; } const v = Number(p.sleep_hours) || 0; return v > 0 && v <= 16 ? v : 0; };
+const ntOn = (p, h) => h === "sleep" ? (p.sleep === true || ntSleepH(p) >= 7) : p[h] === true;
 const HABITS = ["english", "paper", "leetcode", "deep_study", "exercise", "running", "sleep", "plan"];
 const LABELS = {"english": "English 45m", "paper": "Read 1 paper", "leetcode": "LeetCode", "deep_study": "Deep study 90m", "exercise": "Exercise 30m", "running": "Running", "sleep": "Sleep 7h+", "plan": "Plan tomorrow"};
-const score = p => HABITS.filter(h => p[h] === true).length / HABITS.length;
+const score = p => HABITS.filter(h => ntOn(p, h)).length / HABITS.length;
 const days = dv.pages('"obsidian/Life Tracker/Journal/Daily"').where(p => p.date).sort(p => p.date, 'asc');
 
 const groups = {};
 for (const p of days) { const m = p.date.toFormat('yyyy-MM'); (groups[m] ??= []).push(p); }
 const months = Object.keys(groups).sort().reverse();
 dv.table(['Habit', ...months.map(m => dv.date(m+'-01').toFormat('LLL yy'))],
-  HABITS.map(h => [LABELS[h], ...months.map(m => { const g = groups[m]; return Math.round(g.filter(p=>p[h]===true).length/g.length*100) + '%'; })]));
+  HABITS.map(h => [LABELS[h], ...months.map(m => { const g = groups[m]; return Math.round(g.filter(p=>ntOn(p,h)).length/g.length*100) + '%'; })]));
 ```
 
 ## This month's days
 ```dataviewjs
+// sleep: hours come from sleep_time + wake_time (older notes: sleep_hours)
+const ntClock = v => { if (v === null || v === undefined || v === "") return null; if (typeof v === "number") { if (v <= 24) return v * 60; if (v < 2400 && v % 100 < 60) return Math.floor(v / 100) * 60 + v % 100; return null; } const s = v.toFormat ? v.toFormat("HH:mm") : String(v); const m = s.trim().toLowerCase().replace(/\s+/g, "").match(/^(\d{1,2})(?:[:.]?(\d{2}))?(am|pm)?$/); if (!m) return null; let h = +m[1], mi = +(m[2] || 0); if (h > 23 || mi > 59) return null; if (m[3] === "pm" && h < 12) h += 12; if (m[3] === "am" && h === 12) h = 0; return h * 60 + mi; };
+const ntSleepH = p => { if (!p) return 0; const a = ntClock(p.sleep_time), b = ntClock(p.wake_time); if (a !== null && b !== null) { let d = (b - a + 2880) % 1440 || 1440; if (d > 960 && a <= 720) d = (b - a - 720 + 2880) % 1440 || 1440; return d > 960 ? 0 : Math.round(d / 6) / 10; } const v = Number(p.sleep_hours) || 0; return v > 0 && v <= 16 ? v : 0; };
+const ntOn = (p, h) => h === "sleep" ? (p.sleep === true || ntSleepH(p) >= 7) : p[h] === true;
 const HABITS = ["english", "paper", "leetcode", "deep_study", "exercise", "running", "sleep", "plan"];
 const LABELS = {"english": "English 45m", "paper": "Read 1 paper", "leetcode": "LeetCode", "deep_study": "Deep study 90m", "exercise": "Exercise 30m", "running": "Running", "sleep": "Sleep 7h+", "plan": "Plan tomorrow"};
-const score = p => HABITS.filter(h => p[h] === true).length / HABITS.length;
+const score = p => HABITS.filter(h => ntOn(p, h)).length / HABITS.length;
 const days = dv.pages('"obsidian/Life Tracker/Journal/Daily"').where(p => p.date).sort(p => p.date, 'asc');
 
 const m = dv.date('today').toFormat('yyyy-MM');
@@ -65,17 +77,28 @@ Write one at the end of each month below (what worked, what didn't, focus for ne
 
 ## 😴 Sleep
 ```dataviewjs
+// sleep: hours come from sleep_time + wake_time (older notes: sleep_hours)
+const ntClock = v => { if (v === null || v === undefined || v === "") return null; if (typeof v === "number") { if (v <= 24) return v * 60; if (v < 2400 && v % 100 < 60) return Math.floor(v / 100) * 60 + v % 100; return null; } const s = v.toFormat ? v.toFormat("HH:mm") : String(v); const m = s.trim().toLowerCase().replace(/\s+/g, "").match(/^(\d{1,2})(?:[:.]?(\d{2}))?(am|pm)?$/); if (!m) return null; let h = +m[1], mi = +(m[2] || 0); if (h > 23 || mi > 59) return null; if (m[3] === "pm" && h < 12) h += 12; if (m[3] === "am" && h === 12) h = 0; return h * 60 + mi; };
+const ntSleepH = p => { if (!p) return 0; const a = ntClock(p.sleep_time), b = ntClock(p.wake_time); if (a !== null && b !== null) { let d = (b - a + 2880) % 1440 || 1440; if (d > 960 && a <= 720) d = (b - a - 720 + 2880) % 1440 || 1440; return d > 960 ? 0 : Math.round(d / 6) / 10; } const v = Number(p.sleep_hours) || 0; return v > 0 && v <= 16 ? v : 0; };
+const ntOn = (p, h) => h === "sleep" ? (p.sleep === true || ntSleepH(p) >= 7) : p[h] === true;
 const fmt1 = v => (Math.round(v * 10) / 10).toFixed(1);
 const lineChart = (vals, labels, o) => {
   const W = 760, H = 230, L = 34, R = 14, T = 26, B = 26, n = vals.length;
   const x = i => n <= 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (n - 1);
   const y = v => H - B - (Math.min(Math.max(v, 0), o.max) / o.max) * (H - T - B);
   const pts = vals.map((v, i) => [x(i), y(v)]);
-  let d = `M${pts[0][0]},${pts[0][1]}`;
-  for (let i = 0; i < n - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-    d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
+  const ok = i => i >= 0 && i < n && (!o.gaps || vals[i] > 0);
+  const cl = (v, a, b) => Math.min(Math.max(v, Math.min(a, b)), Math.max(a, b));
+  let d = "";
+  for (let i = 0; i < n; i++) {
+    if (!ok(i)) continue;
+    if (!ok(i - 1)) d += ` M${pts[i][0]},${pts[i][1]}`;
+    if (ok(i + 1)) {
+      const p0 = ok(i - 1) ? pts[i - 1] : pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = ok(i + 2) ? pts[i + 2] : p2;
+      d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${cl(p1[1] + (p2[1] - p0[1]) / 6, p1[1], p2[1])} ${p2[0] - (p3[0] - p1[0]) / 6},${cl(p2[1] - (p3[1] - p1[1]) / 6, p1[1], p2[1])} ${p2[0]},${p2[1]}`;
+    }
   }
+  if (!d) d = `M${L},${H - B}`;
   let g = "";
   for (let k = 0; k <= 4; k++) {
     const yy = T + k * (H - T - B) / 4;
@@ -83,12 +106,12 @@ const lineChart = (vals, labels, o) => {
     g += `<text x="${L - 6}" y="${yy + 4}" text-anchor="end" font-size="10" fill="#94a3b8">${(o.max * (1 - k / 4)).toFixed(o.max < 10 ? 1 : 0)}</text>`;
   }
   labels.forEach((lab, i) => { if (lab) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#94a3b8">${lab}</text>`; });
-  if (o.goal) g += `<line x1="${L}" x2="${W - R}" y1="${y(o.goal)}" y2="${y(o.goal)}" stroke="#fbbf24" stroke-dasharray="5 4" opacity=".75"/><text x="${W - R}" y="${y(o.goal) - 6}" text-anchor="end" font-size="10" fill="#fbbf24">${o.goal} ${o.unit} goal</text>`;
+  if (o.goal) g += `<line x1="${L}" x2="${W - R}" y1="${y(o.goal)}" y2="${y(o.goal)}" stroke="#fbbf24" stroke-dasharray="5 4" opacity=".75"/><text x="${L + 6}" y="${y(o.goal) - 6}" text-anchor="start" font-size="10" fill="#fbbf24">${o.goal} ${o.unit} goal</text>`;
   const dots = pts.map((p, i) => vals[i] > 0 ? `<g><title>${labels[i] || ""}: ${fmt1(vals[i])} ${o.unit}</title><circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#e0f2fe"/><text x="${p[0]}" y="${p[1] - 9}" text-anchor="middle" font-size="10" font-weight="600" fill="#e0f2fe">${fmt1(vals[i])}</text></g>` : "").join("");
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;overflow:visible">${g}<path d="${d}" fill="none" stroke="${o.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px ${o.color})"/>${dots}</svg>`;
 };
 const days = dv.pages('"obsidian/Life Tracker/Journal/Daily"').where(p => p.date).sort(p => p.date, "asc");
-const hrs = p => Number(p.sleep_hours) || 0;
+const hrs = p => ntSleepH(p);
 const today = dv.date("today");
 const avg = (a, b) => { const xs = days.where(p => p.date >= a && p.date <= b).array().map(hrs).filter(h => h > 0); return xs.length ? { v: xs.reduce((s, h) => s + h, 0) / xs.length, n: xs.length } : null; };
 const fmtH = h => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return `${hh}h ${String(mm).padStart(2, "0")}m`; };
@@ -117,8 +140,8 @@ for (let i = 0; i < N; i++) {
   labels.push(i % 5 === 0 || i === N - 1 ? d.toFormat("dd LLL") : "");
 }
 const host = dv.el("div", "", { attr: { style: "margin:0 0 6px" } });
-host.innerHTML = lineChart(vals, labels, { max: Math.max(9, ...vals) * 1.05, goal: 7, unit: "h", color: "#7dd3fc" });
-dv.paragraph("<small>Enter <code>sleep_hours</code> in a day's Properties (for example <code>7.5</code>). Hover a point for its date.</small>");
+host.innerHTML = lineChart(vals, labels, { max: Math.max(9, ...vals) * 1.05, goal: 7, unit: "h", color: "#7dd3fc", gaps: true });
+dv.paragraph("<small>Fill in <code>sleep_time</code> (bedtime) and <code>wake_time</code> in each day's Properties, e.g. <code>23:30</code> and <code>05:30</code>. Hours are calculated; older notes use <code>sleep_hours</code>. Hover a point for its date.</small>");
 ```
 
 ## 📚 Study hours
@@ -129,11 +152,18 @@ const lineChart = (vals, labels, o) => {
   const x = i => n <= 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (n - 1);
   const y = v => H - B - (Math.min(Math.max(v, 0), o.max) / o.max) * (H - T - B);
   const pts = vals.map((v, i) => [x(i), y(v)]);
-  let d = `M${pts[0][0]},${pts[0][1]}`;
-  for (let i = 0; i < n - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-    d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
+  const ok = i => i >= 0 && i < n && (!o.gaps || vals[i] > 0);
+  const cl = (v, a, b) => Math.min(Math.max(v, Math.min(a, b)), Math.max(a, b));
+  let d = "";
+  for (let i = 0; i < n; i++) {
+    if (!ok(i)) continue;
+    if (!ok(i - 1)) d += ` M${pts[i][0]},${pts[i][1]}`;
+    if (ok(i + 1)) {
+      const p0 = ok(i - 1) ? pts[i - 1] : pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = ok(i + 2) ? pts[i + 2] : p2;
+      d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${cl(p1[1] + (p2[1] - p0[1]) / 6, p1[1], p2[1])} ${p2[0] - (p3[0] - p1[0]) / 6},${cl(p2[1] - (p3[1] - p1[1]) / 6, p1[1], p2[1])} ${p2[0]},${p2[1]}`;
+    }
   }
+  if (!d) d = `M${L},${H - B}`;
   let g = "";
   for (let k = 0; k <= 4; k++) {
     const yy = T + k * (H - T - B) / 4;
@@ -141,7 +171,7 @@ const lineChart = (vals, labels, o) => {
     g += `<text x="${L - 6}" y="${yy + 4}" text-anchor="end" font-size="10" fill="#94a3b8">${(o.max * (1 - k / 4)).toFixed(o.max < 10 ? 1 : 0)}</text>`;
   }
   labels.forEach((lab, i) => { if (lab) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#94a3b8">${lab}</text>`; });
-  if (o.goal) g += `<line x1="${L}" x2="${W - R}" y1="${y(o.goal)}" y2="${y(o.goal)}" stroke="#fbbf24" stroke-dasharray="5 4" opacity=".75"/><text x="${W - R}" y="${y(o.goal) - 6}" text-anchor="end" font-size="10" fill="#fbbf24">${o.goal} ${o.unit} goal</text>`;
+  if (o.goal) g += `<line x1="${L}" x2="${W - R}" y1="${y(o.goal)}" y2="${y(o.goal)}" stroke="#fbbf24" stroke-dasharray="5 4" opacity=".75"/><text x="${L + 6}" y="${y(o.goal) - 6}" text-anchor="start" font-size="10" fill="#fbbf24">${o.goal} ${o.unit} goal</text>`;
   const dots = pts.map((p, i) => vals[i] > 0 ? `<g><title>${labels[i] || ""}: ${fmt1(vals[i])} ${o.unit}</title><circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#e0f2fe"/><text x="${p[0]}" y="${p[1] - 9}" text-anchor="middle" font-size="10" font-weight="600" fill="#e0f2fe">${fmt1(vals[i])}</text></g>` : "").join("");
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;overflow:visible">${g}<path d="${d}" fill="none" stroke="${o.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px ${o.color})"/>${dots}</svg>`;
 };
@@ -188,11 +218,18 @@ const lineChart = (vals, labels, o) => {
   const x = i => n <= 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (n - 1);
   const y = v => H - B - (Math.min(Math.max(v, 0), o.max) / o.max) * (H - T - B);
   const pts = vals.map((v, i) => [x(i), y(v)]);
-  let d = `M${pts[0][0]},${pts[0][1]}`;
-  for (let i = 0; i < n - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-    d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
+  const ok = i => i >= 0 && i < n && (!o.gaps || vals[i] > 0);
+  const cl = (v, a, b) => Math.min(Math.max(v, Math.min(a, b)), Math.max(a, b));
+  let d = "";
+  for (let i = 0; i < n; i++) {
+    if (!ok(i)) continue;
+    if (!ok(i - 1)) d += ` M${pts[i][0]},${pts[i][1]}`;
+    if (ok(i + 1)) {
+      const p0 = ok(i - 1) ? pts[i - 1] : pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = ok(i + 2) ? pts[i + 2] : p2;
+      d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${cl(p1[1] + (p2[1] - p0[1]) / 6, p1[1], p2[1])} ${p2[0] - (p3[0] - p1[0]) / 6},${cl(p2[1] - (p3[1] - p1[1]) / 6, p1[1], p2[1])} ${p2[0]},${p2[1]}`;
+    }
   }
+  if (!d) d = `M${L},${H - B}`;
   let g = "";
   for (let k = 0; k <= 4; k++) {
     const yy = T + k * (H - T - B) / 4;
@@ -200,7 +237,7 @@ const lineChart = (vals, labels, o) => {
     g += `<text x="${L - 6}" y="${yy + 4}" text-anchor="end" font-size="10" fill="#94a3b8">${(o.max * (1 - k / 4)).toFixed(o.max < 10 ? 1 : 0)}</text>`;
   }
   labels.forEach((lab, i) => { if (lab) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#94a3b8">${lab}</text>`; });
-  if (o.goal) g += `<line x1="${L}" x2="${W - R}" y1="${y(o.goal)}" y2="${y(o.goal)}" stroke="#fbbf24" stroke-dasharray="5 4" opacity=".75"/><text x="${W - R}" y="${y(o.goal) - 6}" text-anchor="end" font-size="10" fill="#fbbf24">${o.goal} ${o.unit} goal</text>`;
+  if (o.goal) g += `<line x1="${L}" x2="${W - R}" y1="${y(o.goal)}" y2="${y(o.goal)}" stroke="#fbbf24" stroke-dasharray="5 4" opacity=".75"/><text x="${L + 6}" y="${y(o.goal) - 6}" text-anchor="start" font-size="10" fill="#fbbf24">${o.goal} ${o.unit} goal</text>`;
   const dots = pts.map((p, i) => vals[i] > 0 ? `<g><title>${labels[i] || ""}: ${fmt1(vals[i])} ${o.unit}</title><circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#e0f2fe"/><text x="${p[0]}" y="${p[1] - 9}" text-anchor="middle" font-size="10" font-weight="600" fill="#e0f2fe">${fmt1(vals[i])}</text></g>` : "").join("");
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;overflow:visible">${g}<path d="${d}" fill="none" stroke="${o.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px ${o.color})"/>${dots}</svg>`;
 };
