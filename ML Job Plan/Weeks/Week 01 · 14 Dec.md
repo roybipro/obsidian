@@ -25,10 +25,10 @@ dv.paragraph(`**Progress:** ${'█'.repeat(Math.round(r / 10))}${'░'.repeat(10
 > Each day's tasks show up automatically under **📘 Learn today** in that day's daily note. Tick them there or here.
 
 ## 2026-12-14 Mon · university day · ~2.5h (library 8:00–9:30 + evening)
-- [ ] 📘 Learn: Python for ML refresher: comprehensions, generators, type hints, dataclasses, virtual envs (uv or conda)
-- [ ] 🛠️ Build: Set up Python 3.12, VS Code, Jupyter and a public `ml-journey` GitHub repo
-- [ ] 🧩 DSA (30m): 1 problem from your current phase · [[DSA Roadmap Home]]
-- [ ] 🗣️ English (30m): Listening on the commute: 1 tech talk or podcast, note 5 useful phrases
+- [x] 📘 Learn: Python for ML refresher: comprehensions, generators, type hints, dataclasses, virtual envs (uv or conda)
+- [x] 🛠️ Build: Set up Python 3.12, VS Code, Jupyter and a public `ml-journey` GitHub repo
+- [x] 🧩 DSA (30m): 1 problem from your current phase · [[DSA Roadmap Home]]
+- [x] 🗣️ English (30m): Listening on the commute: 1 tech talk or podcast, note 5 useful phrases
 
 ## 2026-12-15 Tue · university day · ~2.5h (library 8:00–9:30 + evening)
 - [ ] 📘 Learn: NumPy: arrays, broadcasting, vectorization · [[NumPy - Broadcasting and Vectorization]]
