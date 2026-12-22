@@ -1,16 +1,19 @@
 ---
 type: topic
 phase: 1
-phase_name: "Phase 1 - Data Toolkit"
+phase_name: Phase 1 - Data Toolkit
 kind: topic
 order: 10
-status: not-started
+status: in-progress
 confidence:
-started:
+started: 2026-12-20
 completed:
-resource: 
+resource:
 github:
-tags: [roadmap, phase/1, kind/topic]
+tags:
+  - roadmap
+  - phase/1
+  - kind/topic
 updated: 2026-11-11
 ---
 # pandas - Cleaning, Joins and Groupby

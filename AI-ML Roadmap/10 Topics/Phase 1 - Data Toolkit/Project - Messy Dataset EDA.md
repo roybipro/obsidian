@@ -1,16 +1,19 @@
 ---
 type: topic
 phase: 1
-phase_name: "Phase 1 - Data Toolkit"
+phase_name: Phase 1 - Data Toolkit
 kind: project
 order: 12
-status: not-started
+status: in-progress
 confidence:
-started:
+started: 2026-12-20
 completed:
-resource: 
+resource:
 github:
-tags: [roadmap, phase/1, kind/project]
+tags:
+  - roadmap
+  - phase/1
+  - kind/project
 updated: 2026-11-11
 ---
 # Project - Messy Dataset EDA

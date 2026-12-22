@@ -1,16 +1,19 @@
 ---
 type: topic
 phase: 0
-phase_name: "Phase 0 - Math"
+phase_name: Phase 0 - Math
 kind: topic
 order: 4
-status: not-started
+status: in-progress
 confidence:
-started:
+started: 2026-12-20
 completed:
-resource: 
+resource:
 github:
-tags: [roadmap, phase/0, kind/topic]
+tags:
+  - roadmap
+  - phase/0
+  - kind/topic
 updated: 2026-11-11
 ---
 # Calculus and Optimization
