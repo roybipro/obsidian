@@ -2,14 +2,14 @@
 type: plan-week
 week: 1
 start: 2026-12-14
-end: 2026-12-20
+end: 2026-12-27
 phase: "A · Foundations & classical ML"
 focus: "Python, NumPy, pandas and the math you actually need"
 apply_target: 0
 tags: [ml-job-plan]
 cssclasses: [nt-page]
 ---
-# Week 1 · 14–20 Dec 2026
+# Week 1 · 14–27 Dec 2026 (paused 20–26 Dec for quizzes)
 **Python, NumPy, pandas and the math you actually need** · Phase A · Foundations & classical ML · [[ML Job Plan]]
 
 - 🎯 **Goal:** Get fluent with the data toolkit and refresh the math behind gradient descent.
@@ -33,7 +33,7 @@ dv.paragraph(`**Progress:** ${'█'.repeat(Math.round(r / 10))}${'░'.repeat(10
 ## 2026-12-15 Tue · university day · ~2.5h (library 8:00–9:30 + evening)
 - [x] 📘 Learn: NumPy: arrays, broadcasting, vectorization · [[NumPy - Broadcasting and Vectorization]]
 - [x] 🛠️ Build: 10 NumPy exercises with zero Python loops, pushed to `ml-journey`
-- [x] 🧠 GenAI (30m): How LLMs Work · [[How LLMs Work`]]`
+- [x] 🧠 GenAI (30m): How LLMs Work · [[How LLMs Work]]
 - [x] 🗣️ English (30m): Writing: explain today's topic in 150 words, then fix your mistakes
 
 ## 2026-12-16 Wed · university day · ~2.5h (library 8:00–9:30 + evening)
@@ -60,10 +60,12 @@ dv.paragraph(`**Progress:** ${'█'.repeat(Math.round(r / 10))}${'░'.repeat(10
 - [x] 💼 Career: List 30 remote-first companies that hire globally (contractor-friendly) in [[Applications]]
 - [x] 🗣️ English (45m): Speaking: answer 2 interview questions out loud (STAR), record and review
 
-## 2026-12-20 Sun · university day · ~2.5h (library 8:00–9:30 + evening)
+> ⏸️ **Paused 20–26 Dec (quizzes).** The whole plan moved one week later on 27 Dec, so nothing from week 1 was dropped.
+
+## 2026-12-27 Sun · university day · ~2.5h (library 8:00–9:30 + evening)
 - [ ] 📘 Learn: Matplotlib/Seaborn for EDA + Git branching basics · [[Matplotlib and Seaborn for EDA]]
-- [ ] 🗣️ English (30m): Review your mistakes list + 1 IELTS practice section · [[English Hub]]
-- [ ] 📝 Weekly review: fill in the review below (15m)
+- [x] 🗣️ English (30m): Review your mistakes list + 1 IELTS practice section · [[English Hub]]
+- [x] 📝 Weekly review: fill in the review below (15m)
 
 ## 📝 Weekly review
 - **What I shipped:** 
@@ -72,4 +74,4 @@ dv.paragraph(`**Progress:** ${'█'.repeat(Math.round(r / 10))}${'░'.repeat(10
 - **Applications sent / replies / interviews:** 
 - **One change for next week:** 
 
-[[ML Job Plan]] · [[Week 02 · 21 Dec|Week 2]] →
+[[ML Job Plan]] · [[Week 02 · 28 Dec|Week 2]] →

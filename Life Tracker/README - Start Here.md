@@ -22,7 +22,7 @@ cssclasses: [nt-page]
 | Folder / note | What |
 |---|---|
 | [[Command Center]] | your homepage: planner, due tasks, habits, roadmaps, goals |
-| [[ML Job Plan]] | the 22-week plan (14 Dec 2026 → 16 May 2027) to a remote ML/AI job |
+| [[ML Job Plan]] | the 22-week plan (14 Dec 2026 → 23 May 2027) to a remote ML/AI job |
 | [[DSA Roadmap Home]] · [[AI-ML Roadmap Home]] | the two study roadmaps (in `obsidian/`) |
 | `Daily/` | one note per day (to-dos + habits), sorted into `YEAR/MM Month/` folders |
 | [[📅 Monthly Tracker]] | automatic monthly totals |

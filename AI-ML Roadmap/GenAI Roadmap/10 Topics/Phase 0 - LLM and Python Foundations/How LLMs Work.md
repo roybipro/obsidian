@@ -1,16 +1,20 @@
 ---
 type: topic
 phase: 0
-phase_name: "Phase 0 - LLM and Python Foundations"
+phase_name: Phase 0 - LLM and Python Foundations
 kind: topic
 order: 2
-status: not-started
+status: in-progress
 confidence:
-started:
+started: 2026-12-27
 completed:
 resource:
 github:
-tags: [roadmap, genai, phase/0, kind/topic]
+tags:
+  - roadmap
+  - genai
+  - phase/0
+  - kind/topic
 updated: 2026-11-29
 ---
 # How LLMs Work
