@@ -25,9 +25,9 @@ dv.paragraph(`**Progress:** ${'█'.repeat(Math.round(r / 10))}${'░'.repeat(10
 > Each day's tasks show up automatically under **📘 Learn today** in that day's daily note. Tick them there or here.
 
 ## 2026-12-28 Mon · university day · ~2.5h (library 8:00–9:30 + evening)
-- [ ] 📘 Learn: ML framing: supervised vs unsupervised, train/val/test, bias–variance (Andrew Ng C1 W1) · [[Andrew Ng - Machine Learning Specialization]]
-- [ ] 🧩 DSA (30m): 1 problem from your current phase · [[DSA Roadmap Home]]
-- [ ] 🗣️ English (30m): Listening on the commute: 1 tech talk or podcast, note 5 useful phrases
+- [x] 📘 Learn: ML framing: supervised vs unsupervised, train/val/test, bias–variance (Andrew Ng C1 W1) · [[Andrew Ng - Machine Learning Specialization]]
+- [x] 🧩 DSA (30m): 1 problem from your current phase · [[DSA Roadmap Home]]
+- [x] 🗣️ English (30m): Listening on the commute: 1 tech talk or podcast, note 5 useful phrases
 
 ## 2026-12-29 Tue · university day · ~2.5h (library 8:00–9:30 + evening)
 - [ ] 📘 Learn: Linear regression, cost functions, L1/L2 regularization · [[Linear and Logistic Regression]]
